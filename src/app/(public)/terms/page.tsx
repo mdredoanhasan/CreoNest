@@ -1,0 +1,1 @@
+export default function TermsPage() { return <article className="mx-auto max-w-3xl px-4 py-16"><h1 className="text-5xl font-black">Terms &amp; Conditions</h1><p className="mt-6 leading-8">Use PixelMart lawfully, respect creator licenses, and do not redistribute digital files outside the purchased license.</p></article>; }

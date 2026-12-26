@@ -1,0 +1,1 @@
+export default function PaymentFailedPage() { return <div className="grid min-h-[70vh] place-items-center px-4"><div className="brutal-card max-w-lg p-8 text-center"><h1 className="text-5xl font-black">Payment failed</h1><p className="mt-4">No charge was completed. Please try again.</p></div></div>; }

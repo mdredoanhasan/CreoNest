@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function UnauthorizedPage() { return <div className="grid min-h-[70vh] place-items-center px-4"><div className="brutal-card max-w-lg -rotate-1 p-8 text-center"><h1 className="text-5xl font-black">403 / Unauthorized</h1><p className="mt-4">This part of the studio is for another role.</p><Link href="/" className="brutal-button mt-6 inline-block px-5 py-3">Go home</Link></div></div>; }

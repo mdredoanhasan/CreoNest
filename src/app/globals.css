@@ -1,26 +1,175 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+  --background: #0a0a0f;
+  --surface: #14141b;
+  --surface-2: #1d1d27;
+  --border: #2a2a36;
+  --text: #f5f5f7;
+  --muted: #9a9aa8;
+  --accent: #fb3c29;
+  --accent-hover: #ff5a47;
+  --accent-glow: rgb(251 60 41 / 35%);
+  --star: #ffb020;
+  --success: #22c55e;
+
+  /* shadcn/ui tokens */
+  --primary: var(--accent);
+  --primary-foreground: #fff;
+  --card: var(--surface);
+  --card-foreground: var(--text);
+  --popover: var(--surface);
+  --popover-foreground: var(--text);
+  --secondary: var(--surface-2);
+  --secondary-foreground: var(--text);
+  --muted-background: var(--surface-2);
+  --muted-foreground: var(--muted);
+  --input: var(--border);
+  --ring: var(--accent);
+  --foreground: var(--text);
+
+  /* Compatibility aliases for existing components. */
+  --ink: var(--text);
+  --violet: var(--muted);
+  --coral: var(--accent);
+  --lemon: var(--surface-2);
+  --mint: var(--surface-2);
+  --shadow: 0 12px 32px rgb(0 0 0 / 24%);
+}
+
+.light {
+  color-scheme: light;
+  --background: #fff;
+  --surface: #f6f6f8;
+  --surface-2: #eeeef2;
+  --border: #e4e4ea;
+  --text: #111114;
+  --muted: #6b6b7a;
+  --accent-glow: rgb(251 60 41 / 22%);
+  --shadow: 0 12px 32px rgb(17 17 20 / 8%);
 }
 
 @theme inline {
   --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-foreground: var(--text);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted-background);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@theme {
+  --animate-category-marquee: category-marquee 70s linear infinite;
+  --animate-ken-burns: ken-burns 24s ease-in-out infinite alternate;
+  --animate-editorial-scroll-up: editorial-scroll-up 88s linear infinite;
+  --animate-editorial-scroll-down: editorial-scroll-down 96s linear infinite;
+  --animate-editorial-scroll-left: editorial-scroll-left 100s linear infinite;
+
+  @keyframes category-marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  @keyframes ken-burns {
+    to { transform: scale(1.08); }
+  }
+
+  @keyframes editorial-scroll-up {
+    to { transform: translateY(-50%); }
+  }
+
+  @keyframes editorial-scroll-down {
+    from { transform: translateY(-50%); }
+    to { transform: translateY(0); }
+  }
+
+  @keyframes editorial-scroll-left {
+    to { transform: translateX(-50%); }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  * { @apply box-border; }
+  html { @apply scroll-smooth; }
+  body { @apply bg-[var(--background)] text-[var(--text)] font-sans; }
+  h1, h2, h3, h4 { @apply font-display; }
+  button, a, input, select, textarea { @apply outline-offset-[3px]; }
+  ::selection { @apply bg-[var(--accent)] text-white; }
+
+  input:not([type="file"]):not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    @apply rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--text)] transition-[border-color,box-shadow] duration-[180ms];
+  }
+
+  input:not([type="file"]):not([type="checkbox"]):not([type="radio"]):focus,
+  select:focus,
+  textarea:focus {
+    @apply border-[var(--accent)] outline-none shadow-[0_0_0_3px_var(--accent-glow)];
+  }
+
+  input:not([type="file"]):not([type="checkbox"]):not([type="radio"]):focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    @apply outline-2 outline-[var(--accent)];
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    @apply text-[var(--muted)];
+  }
+
+  input[type="file"] {
+    @apply text-sm text-[var(--muted)];
+  }
+
+  input[type="file"]::file-selector-button {
+    @apply mr-3 rounded-md border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2 text-[var(--text)];
+  }
+}
+
+@layer components {
+  .brutal-card {
+    @apply rounded-xl border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow)] transition-[border-color,box-shadow,transform] duration-[220ms];
+  }
+
+  .brutal-card:hover {
+    @apply -translate-y-[3px] border-[color-mix(in_srgb,var(--accent)_45%,var(--border))] shadow-[0_12px_32px_var(--accent-glow)];
+  }
+
+  .brutal-button {
+    @apply rounded-lg border border-[var(--accent)] bg-[var(--accent)] font-bold text-white transition-[background,box-shadow,transform] duration-[180ms];
+  }
+
+  .brutal-button:hover {
+    @apply -translate-y-px bg-[var(--accent-hover)] shadow-[0_8px_24px_var(--accent-glow)];
+  }
+
+  .brutal-button:active {
+    @apply scale-[.98];
+  }
+}
+
+@variant motion-reduce {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
 }
