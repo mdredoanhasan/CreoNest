@@ -28,26 +28,26 @@ type HomeStats = { assetCount: number; creatorCount: number };
 
 function EditorialNoteCard({ note }: { note: HomeEditorialNote }) {
   return (
-    <article className="overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--background)] shadow-[var(--shadow)] transition-colors hover:border-[var(--accent)]">
+    <article className="overflow-hidden rounded-xl border border-border bg-background shadow-(--shadow) transition-colors hover:border-accent">
       {note.thumbnail ? (
-        <div className="relative aspect-[16/10] overflow-hidden">
+        <div className="relative aspect-16/10 overflow-hidden">
           <MarketplaceImage src={getMediaUrl(note.thumbnail)} alt="" fill sizes="(max-width: 768px) 80vw, 300px" className="object-cover transition-transform duration-700 hover:scale-105" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-linear-to-t from-black/65 via-transparent to-transparent" />
           <span className="absolute bottom-3 left-4 rounded-full border border-white/20 bg-black/45 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[.16em] text-white">Studio pick</span>
         </div>
       ) : null}
       <div className="p-5">
         <div className="flex items-center justify-between gap-3">
-          <p className="text-[10px] font-semibold uppercase tracking-[.18em] text-[var(--accent)]">Editorial note</p>
-          <Sparkles size={15} className="shrink-0 text-[var(--accent)]" />
+          <p className="text-[10px] font-semibold uppercase tracking-[.18em] text-accent">Editorial note</p>
+          <Sparkles size={15} className="shrink-0 text-accent" />
         </div>
         <h3 className="mt-3 text-lg font-bold leading-6">{note.productName}</h3>
-        <p className="mt-3 text-sm leading-6 text-[var(--muted)]">“{note.comment}”</p>
-        <div className="mt-5 flex items-center gap-3 border-t border-[var(--border)] pt-4">
-          <span className="grid size-9 place-items-center rounded-full bg-[var(--accent)]/10 text-sm font-bold text-[var(--accent)]">P</span>
+        <p className="mt-3 text-sm leading-6 text-(--muted)">“{note.comment}”</p>
+        <div className="mt-5 flex items-center gap-3 border-t border-border pt-4">
+          <span className="grid size-9 place-items-center rounded-full bg-(--accent)/10 text-sm font-bold text-accent">P</span>
           <div>
             <p className="text-xs font-semibold">{note.userName}</p>
-            <p className="mt-0.5 text-[10px] text-[var(--muted)]">Catalog editors</p>
+            <p className="mt-0.5 text-[10px] text-(--muted)">Catalog editors</p>
           </div>
         </div>
       </div>
@@ -108,25 +108,25 @@ export function HomePage() {
 
   return (
     <>
-      <section className="relative isolate flex min-h-[680px] items-center overflow-hidden md:min-h-[760px]">
+      <section className="relative isolate flex min-h-170 items-center overflow-hidden md:min-h-190">
         <Image src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=2200&q=90" alt="" fill priority sizes="100vw" className="animate-ken-burns -z-20 object-cover object-center motion-reduce:animate-none" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0a0a0f]/95 via-[#0a0a0f]/82 to-[#0a0a0f]/58" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[var(--background)] via-transparent to-black/20" />
+        <div className="absolute inset-0 -z-10 bg-linear-to-r from-[#0a0a0f]/95 via-[#0a0a0f]/82 to-[#0a0a0f]/58" />
+        <div className="absolute inset-0 -z-10 bg-linear-to-t from-background via-transparent to-black/20" />
         <div className="mx-auto grid w-full max-w-7xl items-center gap-8 px-4 py-20 lg:grid-cols-[1.05fr_.95fr]">
           <div className="max-w-2xl">
             <motion.p initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="mb-5 text-xs font-semibold uppercase tracking-[.24em] text-white/70">A marketplace for digital makers</motion.p>
             <motion.h1 initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .45 }} className="text-5xl font-bold leading-[1.08] tracking-tight text-white sm:text-6xl lg:text-7xl">
-              Find the pieces<br />for your next <span className="text-[var(--accent)]">{words[wordIndex]}.</span>
+              Find the pieces<br />for your next <span className="text-accent">{words[wordIndex]}.</span>
             </motion.h1>
             <p className="mt-6 max-w-xl text-base leading-7 text-white/70 md:text-lg">Design assets, code and creative tools made by independent creators. Find a better starting point.</p>
             <div className="mt-8 max-w-xl"><SearchBar /></div>
-            <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm text-white/75"><span><b className="text-white">{statsLoading ? "..." : statsError ? "Unavailable" : (stats?.assetCount ?? 0).toLocaleString()}</b> digital assets</span><span><b className="text-white">{statsLoading ? "..." : statsError ? "Unavailable" : (stats?.creatorCount ?? 0).toLocaleString()}</b> creators</span><span className="flex items-center gap-1"><Check size={15} className="text-[var(--success)]" /> Secure checkout</span></div>
+            <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm text-white/75"><span><b className="text-white">{statsLoading ? "..." : statsError ? "Unavailable" : (stats?.assetCount ?? 0).toLocaleString()}</b> digital assets</span><span><b className="text-white">{statsLoading ? "..." : statsError ? "Unavailable" : (stats?.creatorCount ?? 0).toLocaleString()}</b> creators</span><span className="flex items-center gap-1"><Check size={15} className="text-(--success)" /> Secure checkout</span></div>
           </div>
-          <div className="relative hidden h-[430px] lg:block">
+          <div className="relative hidden h-107.5 lg:block">
             {products.slice(0, 3).map((product, index) => (
-              <motion.div key={product._id} initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .2 + index * .12 }} className={`absolute overflow-hidden rounded-xl border border-white/15 bg-[var(--surface)] shadow-2xl ${index === 0 ? "left-4 top-12 w-56 rotate-[-5deg]" : index === 1 ? "right-2 top-6 z-10 w-72" : "bottom-5 left-24 w-64 rotate-[3deg]"}`}>
-                <div className="relative aspect-[4/3]"><MarketplaceImage src={getMediaUrl(product.thumbnail)} alt={product.name} fill sizes="300px" className="object-cover" /></div>
-                <div className="flex items-center justify-between p-3"><span className="truncate text-sm font-medium text-white">{product.name}</span><span className="ml-3 text-sm font-semibold text-[var(--accent)]">${product.discountPrice ?? product.price}</span></div>
+              <motion.div key={product._id} initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .2 + index * .12 }} className={`absolute overflow-hidden rounded-xl border border-white/15 bg-(--surface) shadow-2xl ${index === 0 ? "left-4 top-12 w-56 rotate-[-5deg]" : index === 1 ? "right-2 top-6 z-10 w-72" : "bottom-5 left-24 w-64 rotate-3"}`}>
+                <div className="relative aspect-4/3"><MarketplaceImage src={getMediaUrl(product.thumbnail)} alt={product.name} fill sizes="300px" className="object-cover" /></div>
+                <div className="flex items-center justify-between p-3"><span className="truncate text-sm font-medium text-white">{product.name}</span><span className="ml-3 text-sm font-semibold text-accent">${product.discountPrice ?? product.price}</span></div>
               </motion.div>
             ))}
           </div>
@@ -137,18 +137,18 @@ export function HomePage() {
       </div>
 
       <section className="mx-auto max-w-7xl px-4 py-16 md:py-24">
-        <div className="mb-8 flex items-end justify-between gap-4"><div><p className="text-xs font-semibold uppercase tracking-[.2em] text-[var(--accent)]">Curated every day</p><h2 className="mt-2 text-3xl font-bold tracking-tight md:text-4xl">Asset of the day</h2></div><span className="rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-sm text-[var(--muted)]">Today only <b className="ml-2 tabular-nums text-[var(--text)]">{countdown}</b></span></div>
+        <div className="mb-8 flex items-end justify-between gap-4"><div><p className="text-xs font-semibold uppercase tracking-[.2em] text-accent">Curated every day</p><h2 className="mt-2 text-3xl font-bold tracking-tight md:text-4xl">Asset of the day</h2></div><span className="rounded-full border border-border bg-(--surface) px-4 py-2 text-sm text-(--muted)">Today only <b className="ml-2 tabular-nums text-foreground">{countdown}</b></span></div>
         {asset ? (
-          <motion.article initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="grid overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] lg:grid-cols-[1.2fr_.8fr]">
-            <div className="relative aspect-[16/10] lg:aspect-auto lg:min-h-[420px]"><MarketplaceImage src={getMediaUrl(asset.thumbnail)} alt={asset.name} fill sizes="70vw" className="object-cover" /><span className="absolute left-5 top-5 rounded-full bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold text-white">TODAY’S PICK</span></div>
-            <div className="flex flex-col justify-center p-7 md:p-10"><Sparkles className="text-[var(--accent)]" size={21} /><p className="mt-5 text-xs font-medium uppercase tracking-[.18em] text-[var(--muted)]">{asset.category}</p><h3 className="mt-2 text-3xl font-bold tracking-tight">{asset.name}</h3><p className="mt-4 leading-7 text-[var(--muted)]">{asset.shortDescription}</p><div className="mt-7 flex items-center gap-5"><span className="text-2xl font-bold text-[var(--accent)]">${asset.discountPrice ?? asset.price}</span><Link href={`/products/${asset._id}`} className="brutal-button inline-flex items-center gap-2 rounded-lg px-5 py-3 text-sm">Explore asset <ArrowRight size={16} /></Link></div></div>
+          <motion.article initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="grid overflow-hidden rounded-2xl border border-border bg-(--surface) lg:grid-cols-[1.2fr_.8fr]">
+            <div className="relative aspect-16/10 lg:aspect-auto lg:min-h-105"><MarketplaceImage src={getMediaUrl(asset.thumbnail)} alt={asset.name} fill sizes="70vw" className="object-cover" /><span className="absolute left-5 top-5 rounded-full bg-accent px-3 py-1.5 text-xs font-semibold text-white">TODAY’S PICK</span></div>
+            <div className="flex flex-col justify-center p-7 md:p-10"><Sparkles className="text-accent" size={21} /><p className="mt-5 text-xs font-medium uppercase tracking-[.18em] text-(--muted)">{asset.category}</p><h3 className="mt-2 text-3xl font-bold tracking-tight">{asset.name}</h3><p className="mt-4 leading-7 text-(--muted)">{asset.shortDescription}</p><div className="mt-7 flex items-center gap-5"><span className="text-2xl font-bold text-accent">${asset.discountPrice ?? asset.price}</span><Link href={`/products/${asset._id}`} className="brutal-button inline-flex items-center gap-2 rounded-lg px-5 py-3 text-sm">Explore asset <ArrowRight size={16} /></Link></div></div>
           </motion.article>
-        ) : assetOfDayLoading ? <p className="rounded-xl border border-[var(--border)] p-8 text-center text-[var(--muted)]">Loading today’s pick...</p> : assetOfDayError ? <p role="alert" className="rounded-xl border border-[var(--border)] p-8 text-center text-[var(--accent)]">{assetOfDayError}</p> : <p className="rounded-xl border border-[var(--border)] p-8 text-center text-[var(--muted)]">New marketplace picks are coming soon.</p>}
+        ) : assetOfDayLoading ? <p className="rounded-xl border border-border p-8 text-center text-(--muted)">Loading today’s pick...</p> : assetOfDayError ? <p role="alert" className="rounded-xl border border-border p-8 text-center text-accent">{assetOfDayError}</p> : <p className="rounded-xl border border-border p-8 text-center text-(--muted)">New marketplace picks are coming soon.</p>}
       </section>
 
       <section className="mx-auto max-w-7xl px-4 py-16 md:py-24">
         <div className="mb-8 flex items-end justify-between"><div><p className="text-xs font-semibold uppercase tracking-[.2em] text-[var(--accent)]">Handpicked for you</p><h2 className="mt-2 text-3xl font-bold tracking-tight md:text-4xl">Featured products</h2></div><Link href="/explore" className="flex items-center gap-2 text-sm font-medium text-[var(--muted)] transition hover:text-[var(--accent)]">Browse all <ArrowUpRight size={16} /></Link></div>
-        {catalogLoading ? <p className="rounded-xl border border-[var(--border)] p-8 text-center text-[var(--muted)]">Loading products...</p> : catalogError ? <p role="alert" className="rounded-xl border border-[var(--border)] p-8 text-center text-[var(--accent)]">{catalogError}</p> : products.length ? <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{products.slice(0, 6).map((product) => <ProductCard key={product._id} product={product} />)}</div> : <p className="rounded-xl border border-[var(--border)] p-8 text-center text-[var(--muted)]">No products listed yet.</p>}
+        {catalogLoading ? <p className="rounded-xl border border-border p-8 text-center text-[var(--muted)]">Loading products...</p> : catalogError ? <p role="alert" className="rounded-xl border border-[var(--border)] p-8 text-center text-[var(--accent)]">{catalogError}</p> : products.length ? <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{products.slice(0, 6).map((product) => <ProductCard key={product._id} product={product} />)}</div> : <p className="rounded-xl border border-[var(--border)] p-8 text-center text-[var(--muted)]">No products listed yet.</p>}
       </section>
 
       <section className="mx-auto max-w-7xl px-4 py-16 md:py-24">
