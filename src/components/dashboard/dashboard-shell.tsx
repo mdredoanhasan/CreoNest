@@ -127,15 +127,15 @@ export function DashboardShell({ role, title, children }: DashboardShellProps) {
           {!collapsed || mobileOpen ? (
             <div className="mt-2 min-w-0">
               <p className="truncate text-sm font-semibold">{session.user.name}</p>
-              <p className="truncate text-xs text-[var(--muted)]">{session.user.email}</p>
-              <Link href={profilePathFor(role)} onClick={() => setMobileOpen(false)} className="mt-2 inline-block text-xs font-semibold text-[var(--accent)] hover:underline">{role === "admin" ? "Manage users" : "Account profile"}</Link>
+              <p className="truncate text-xs text-(--muted)">{session.user.email}</p>
+              <Link href={profilePathFor(role)} onClick={() => setMobileOpen(false)} className="mt-2 inline-block text-xs font-semibold text-accent hover:underline">{role === "admin" ? "Manage users" : "Account profile"}</Link>
             </div>
           ) : null}
         </div>
       </aside>
 
       <div className={`transition-[padding] ${collapsed ? "md:pl-20" : "md:pl-64"}`}>
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-[var(--border)] bg-[var(--background)]/90 px-4 backdrop-blur-xl md:px-5">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-border bg-(--background)/90 px-4 backdrop-blur-xl md:px-5">
           <div className="flex items-center gap-3">
             <button type="button" onClick={() => setMobileOpen(true)} className="rounded-lg border border-[var(--border)] p-2 text-[var(--muted)] hover:text-[var(--accent)] md:hidden" aria-label="Open dashboard navigation">
               <Menu size={18} />
