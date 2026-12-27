@@ -43,16 +43,16 @@ export function ProductCard({ product, rank }: { product: Product; rank?: number
   return (
     <article className="brutal-card group relative flex h-full flex-col overflow-hidden">
       {rank ? <span className="absolute -left-1 top-0 z-10 text-7xl font-black leading-none text-white/20">#{rank}</span> : null}
-      <Link href={`/products/${product._id}`} className="relative aspect-[4/3] overflow-hidden">
+      <Link href={`/products/${product._id}`} className="relative aspect-4/3 overflow-hidden">
         <MarketplaceImage src={getMediaUrl(product.thumbnail)} alt={product.name} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover transition-transform duration-500 ease-[cubic-bezier(.2,.7,.2,1)] group-hover:scale-[1.045]" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-black/20" />
+        <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/10 to-black/20" />
         <span className="absolute left-3 top-3 rounded-full border border-white/15 bg-black/50 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur">{product.category}</span>
-        <span className="absolute bottom-3 left-3 rounded-full border border-white/15 bg-[var(--accent)] px-3 py-1.5 text-sm font-semibold text-white shadow-lg">${price}</span>
+        <span className="absolute bottom-3 left-3 rounded-full border border-white/15 bg-accent px-3 py-1.5 text-sm font-semibold text-white shadow-lg">${price}</span>
       </Link>
       <div className="flex flex-1 flex-col p-4">
         <div className="flex items-start justify-between gap-3">
-          <div><h3 className="text-base font-semibold leading-6">{product.name}</h3><p className="mt-1 text-xs text-[var(--muted)]">by {product.sellerName} <span className="px-1">·</span> {product.fileType}</p></div>
-          <span className="flex shrink-0 items-center gap-1 text-xs font-medium text-[var(--muted)]"><Star size={14} fill="var(--star)" stroke="var(--star)" /> {product.reviewCount ? product.averageRating?.toFixed(1) : "New"}</span>
+          <div><h3 className="text-base font-semibold leading-6">{product.name}</h3><p className="mt-1 text-xs text-(--muted)">by {product.sellerName} <span className="px-1">·</span> {product.fileType}</p></div>
+          <span className="flex shrink-0 items-center gap-1 text-xs font-medium text-(--muted)"><Star size={14} fill="var(--star)" stroke="var(--star)" /> {product.reviewCount ? product.averageRating?.toFixed(1) : "New"}</span>
         </div>
         <span className="mt-2 w-fit rounded-full border border-[var(--border)] px-2 py-1 text-[10px] text-[var(--muted)]">{product.licenseType ?? "License details on product page"}</span>
         <div className="mt-auto flex translate-y-2 items-center justify-between pt-4 opacity-0 transition-[opacity,transform] duration-[180ms] group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100">
