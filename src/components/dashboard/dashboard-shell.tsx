@@ -80,7 +80,7 @@ export function DashboardShell({ role, title, children }: DashboardShellProps) {
   }
 
   return (
-    <div className="min-h-screen bg-[var(--background)]">
+    <div className="min-h-screen bg-background">
       {mobileOpen ? (
         <button
           type="button"
@@ -90,8 +90,8 @@ export function DashboardShell({ role, title, children }: DashboardShellProps) {
         />
       ) : null}
 
-      <aside className={`fixed inset-y-0 left-0 z-50 border-r border-[var(--border)] bg-[var(--surface)] transition-[width,transform] duration-300 ${collapsed ? "w-64 md:w-20" : "w-64"} ${mobileOpen ? "translate-x-0" : "-translate-x-full"} md:translate-x-0`}>
-        <div className="flex h-16 items-center gap-2 border-b border-[var(--border)] px-4">
+      <aside className={`fixed inset-y-0 left-0 z-50 border-r border-border bg-(--surface) transition-[width,transform] duration-300 ${collapsed ? "w-64 md:w-20" : "w-64"} ${mobileOpen ? "translate-x-0" : "-translate-x-full"} md:translate-x-0`}>
+        <div className="flex h-16 items-center gap-2 border-b border-border px-4">
           <Link href="/" aria-label="PixelMart home" className="grid size-9 shrink-0 place-items-center rounded-lg">
             <BrandIcon size={36} className="size-9 rounded-lg" />
           </Link>
