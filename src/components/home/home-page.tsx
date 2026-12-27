@@ -430,7 +430,7 @@ export function HomePage() {
         )}
       </section>
 
-      <section className="border-y border-[var(--border)] bg-[var(--surface)] py-16 md:py-20">
+      <section className="border-y border-border bg-(--surface) py-16 md:py-20">
         <div className="mx-auto max-w-7xl px-4">
           <div className="mb-8 flex items-end justify-between">
             <div>
@@ -454,12 +454,12 @@ export function HomePage() {
               {products.slice(0, 8).map((product, index) => (
                 <article
                   key={product._id}
-                  className="relative min-w-[280px] snap-start overflow-hidden rounded-xl border border-border bg-background sm:min-w-85"
+                  className="relative min-w-70 snap-start overflow-hidden rounded-xl border border-border bg-background sm:min-w-85"
                 >
                   <span className="pointer-events-none absolute -left-2 -top-5 z-10 text-8xl font-bold text-white/10">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <div className="relative aspect-[4/3]">
+                  <div className="relative aspect-4/3">
                     <MarketplaceImage
                       src={getMediaUrl(product.thumbnail)}
                       alt={product.name}
@@ -493,7 +493,7 @@ export function HomePage() {
 
       <section className="mx-auto max-w-7xl px-4 py-16 md:py-24">
         <div className="mb-8">
-          <p className="text-xs font-semibold uppercase tracking-[.2em] text-[var(--accent)]">
+          <p className="text-xs font-semibold uppercase tracking-[.2em] text-accent">
             Explore by type
           </p>
           <h2 className="mt-2 text-3xl font-bold tracking-tight md:text-4xl">
@@ -501,7 +501,7 @@ export function HomePage() {
           </h2>
         </div>
         {categoriesLoading ? (
-          <p className="text-sm text-[var(--muted)]">Loading categories...</p>
+          <p className="text-sm text-(--muted)">Loading categories...</p>
         ) : categoryError ? (
           <p role="alert" className="text-sm text-accent">
             {categoryError}
@@ -512,7 +512,7 @@ export function HomePage() {
               <Link
                 href={`/explore?category=${encodeURIComponent(name)}`}
                 key={name}
-                className="group relative aspect-[4/3] overflow-hidden rounded-xl border border-[var(--border)]"
+                className="group relative aspect-4/3 overflow-hidden rounded-xl border border-border"
               >
                 {" "}
                 <MarketplaceImage
@@ -522,7 +522,7 @@ export function HomePage() {
                   sizes="(max-width: 768px) 50vw, 25vw"
                   className="object-cover transition-transform duration-500 ease-[cubic-bezier(.2,.7,.2,1)] group-hover:scale-[1.045]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+                <div className="absolute inset-0 bg-linear-to-t from-black/85 via-black/20 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-4 text-white">
                   <div>
                     <h3 className="font-semibold">{name}</h3>
@@ -539,7 +539,7 @@ export function HomePage() {
             ))}
           </div>
         ) : (
-          <p className="text-sm text-[var(--muted)]">
+          <p className="text-sm text-(--muted)">
             No categories available yet.
           </p>
         )}
@@ -547,7 +547,7 @@ export function HomePage() {
 
       <section className="mx-auto max-w-7xl px-4 py-16 md:py-24">
         <div className="mb-9 text-center">
-          <p className="text-xs font-semibold uppercase tracking-[.2em] text-[var(--accent)]">
+          <p className="text-xs font-semibold uppercase tracking-[.2em] text-accent">
             People behind the pixels
           </p>
           <h2 className="mt-2 text-3xl font-bold tracking-tight">
@@ -555,11 +555,11 @@ export function HomePage() {
           </h2>
         </div>
         {catalogLoading ? (
-          <p className="text-center text-sm text-[var(--muted)]">
+          <p className="text-center text-sm text-(--muted)">
             Loading creators...
           </p>
         ) : catalogError ? (
-          <p role="alert" className="text-center text-sm text-[var(--accent)]">
+          <p role="alert" className="text-center text-sm text-accent">
             {catalogError}
           </p>
         ) : creators.length ? (
@@ -569,7 +569,7 @@ export function HomePage() {
                 key={product.sellerId ?? product.sellerName}
                 className="group text-center"
               >
-                <div className="relative mx-auto size-20 overflow-hidden rounded-full border border-[var(--border)] p-1 transition group-hover:border-[var(--accent)] group-hover:shadow-[0_0_24px_var(--accent-glow)]">
+                <div className="relative mx-auto size-20 overflow-hidden rounded-full border border-border p-1 transition group-hover:border-accent group-hover:shadow-[0_0_24px_var(--accent-glow)]">
                   {product.seller?.image ? (
                     <MarketplaceImage
                       src={getMediaUrl(product.seller.image)}
@@ -579,7 +579,7 @@ export function HomePage() {
                       className="rounded-full object-cover p-1"
                     />
                   ) : (
-                    <div className="grid size-full place-items-center rounded-full bg-[var(--surface-2)] text-xl font-bold">
+                    <div className="grid size-full place-items-center rounded-full bg-(--surface-2) text-xl font-bold">
                       {product.sellerName?.slice(0, 1).toUpperCase()}
                     </div>
                   )}
@@ -587,23 +587,23 @@ export function HomePage() {
                 <p className="mt-3 text-sm font-semibold">
                   {product.sellerName}
                 </p>
-                <p className="mt-1 text-xs text-[var(--muted)]">
+                <p className="mt-1 text-xs text-(--muted)">
                   Independent creator
                 </p>
               </div>
             ))}
           </div>
         ) : (
-          <p className="text-center text-sm text-[var(--muted)]">
+          <p className="text-center text-sm text-(--muted)">
             No creators available yet.
           </p>
         )}
       </section>
 
-      <section className="border-y border-[var(--border)] bg-[var(--surface)] py-16 md:py-24">
+      <section className="border-y border-border bg-(--surface) py-16 md:py-24">
         <div className="mx-auto max-w-7xl px-4">
           <div className="mb-9 text-center">
-            <p className="text-xs font-semibold uppercase tracking-[.2em] text-[var(--accent)]">
+            <p className="text-xs font-semibold uppercase tracking-[.2em] text-accent">
               Made for your workflow
             </p>
             <h2 className="mt-2 text-3xl font-bold tracking-tight">
@@ -640,11 +640,11 @@ export function HomePage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   initial={{ opacity: 0, y: 12 }}
                   viewport={{ once: true }}
-                  className="rounded-xl border border-[var(--border)] bg-[var(--background)] p-5 transition hover:border-[var(--accent)] hover:shadow-[0_8px_24px_var(--accent-glow)]"
+                  className="rounded-xl border border-border bg-background p-5 transition hover:border-accent hover:shadow-[0_8px_24px_var(--accent-glow)]"
                 >
-                  <FeatureIcon size={20} className="text-[var(--accent)]" />
+                  <FeatureIcon size={20} className="text-accent" />
                   <h3 className="mt-5 font-semibold">{String(title)}</h3>
-                  <p className="mt-2 text-sm leading-6 text-[var(--muted)]">
+                  <p className="mt-2 text-sm leading-6 text-(--muted)">
                     {String(description)}
                   </p>
                 </motion.article>
@@ -654,18 +654,18 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="editorial-notes relative isolate overflow-hidden border-y border-[var(--border)] bg-[var(--surface)]">
-        <div className="pointer-events-none absolute -left-24 top-16 size-80 rounded-full bg-[var(--accent)]/10 blur-3xl" />
-        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 md:py-20 lg:min-h-[760px] lg:grid-cols-[.8fr_1.2fr] lg:items-center lg:gap-14 lg:py-24">
+      <section className="editorial-notes relative isolate overflow-hidden border-y border-border bg-(--surface)">
+        <div className="pointer-events-none absolute -left-24 top-16 size-80 rounded-full bg-(--accent)/10 blur-3xl" />
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 md:py-20 lg:min-h-190 lg:grid-cols-[.8fr_1.2fr] lg:items-center lg:gap-14 lg:py-24">
           <div className="relative z-10 max-w-xl">
-            <p className="text-xs font-semibold uppercase tracking-[.22em] text-[var(--accent)]">
+            <p className="text-xs font-semibold uppercase tracking-[.22em] text-accent">
               PixelMart Studio · Editorial
             </p>
             <h2 className="mt-4 text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
               A closer look at{" "}
-              <span className="text-[var(--accent)]">what we create.</span>
+              <span className="text-accent">what we create.</span>
             </h2>
-            <p className="mt-5 max-w-lg text-base leading-7 text-[var(--muted)]">
+            <p className="mt-5 max-w-lg text-base leading-7 text-(--muted)">
               Short notes from our catalog editors on the ideas behind each
               pick. These are studio opinions, not customer testimonials.
             </p>
@@ -676,7 +676,7 @@ export function HomePage() {
               >
                 Explore the catalog <ArrowRight size={16} />
               </Link>
-              <span className="text-xs text-[var(--muted)]">
+              <span className="text-xs text-(--muted)">
                 {editorialLoading
                   ? "Loading notes..."
                   : editorialError
@@ -687,17 +687,17 @@ export function HomePage() {
           </div>
 
           {editorialLoading ? (
-            <p className="text-sm text-[var(--muted)]">
+            <p className="text-sm text-(--muted)">
               Loading studio notes...
             </p>
           ) : editorialError ? (
-            <p role="alert" className="text-sm text-[var(--accent)]">
+            <p role="alert" className="text-sm text-accent">
               {editorialError}
             </p>
           ) : editorialNotes.length ? (
             <div className="group relative min-w-0">
-              <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-16 bg-gradient-to-b from-[var(--surface)] to-transparent" />
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-16 bg-gradient-to-t from-[var(--surface)] to-transparent" />
+              <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-16 bg-linear-to-b from-(--surface) to-transparent" />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-16 bg-linear-to-t from-(--surface) to-transparent" />
 
               <div className="overflow-hidden md:hidden">
                 <div
@@ -707,7 +707,7 @@ export function HomePage() {
                   {[...editorialNotes, ...editorialNotes].map((note, index) => (
                     <div
                       key={`${note._id}-mobile-${index}`}
-                      className="w-[82vw] max-w-[340px] shrink-0 pr-4"
+                      className="w-[82vw] max-w-85 shrink-0 pr-4"
                     >
                       <EditorialNoteCard note={note} />
                     </div>
@@ -715,7 +715,7 @@ export function HomePage() {
                 </div>
               </div>
 
-              <div className="hidden h-[680px] grid-cols-3 gap-3 overflow-hidden md:grid lg:gap-4">
+              <div className="hidden h-170 grid-cols-3 gap-3 overflow-hidden md:grid lg:gap-4">
                 {editorialColumns.map((column, index) => {
                   const repeatedColumn = column;
                   const direction =
@@ -767,7 +767,7 @@ export function HomePage() {
               </ul>
             </div>
           ) : (
-            <p className="text-sm text-[var(--muted)]">
+            <p className="text-sm text-(--muted)">
               Studio notes will appear here. Customer reviews are shown after
               verified purchases.
             </p>
@@ -777,7 +777,7 @@ export function HomePage() {
 
       <section className="mx-auto max-w-7xl px-4 py-16 md:py-24">
         <div className="mb-10 text-center">
-          <p className="text-xs font-semibold uppercase tracking-[.2em] text-[var(--accent)]">
+          <p className="text-xs font-semibold uppercase tracking-[.2em] text-accent">
             Simple by design
           </p>
           <h2 className="mt-2 text-3xl font-bold tracking-tight">
@@ -792,17 +792,17 @@ export function HomePage() {
           ].map(([number, title, description], index) => (
             <div
               key={number}
-              className="relative rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6"
+              className="relative rounded-xl border border-border bg-(--surface) p-6"
             >
-              <span className="text-sm font-semibold text-[var(--accent)]">
+              <span className="text-sm font-semibold text-accent">
                 {number}
               </span>
               <h3 className="mt-4 text-xl font-semibold">{title}</h3>
-              <p className="mt-2 text-sm leading-6 text-[var(--muted)]">
+              <p className="mt-2 text-sm leading-6 text-(--muted)">
                 {description}
               </p>
               {index < 2 ? (
-                <span className="absolute -right-5 top-1/2 hidden h-px w-10 bg-[var(--border)] md:block" />
+                <span className="absolute -right-5 top-1/2 hidden h-px w-10 bg-border md:block" />
               ) : null}
             </div>
           ))}
