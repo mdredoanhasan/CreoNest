@@ -69,11 +69,11 @@ export function DashboardShell({ role, title, children }: DashboardShellProps) {
 
   if (isPending || !session || session.user.role !== role) {
     return (
-      <div className="grid min-h-screen place-items-center bg-[var(--background)] px-4">
-        <div className="w-full max-w-sm space-y-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6" role="status" aria-live="polite">
-          <div className="h-5 w-40 animate-pulse rounded bg-[var(--surface-2)]" />
-          <div className="h-4 w-full animate-pulse rounded bg-[var(--surface-2)]" />
-          <p className="text-sm text-[var(--muted)]">Verifying your dashboard access...</p>
+      <div className="grid min-h-screen place-items-center bg-background px-4">
+        <div className="w-full max-w-sm space-y-3 rounded-xl border border-border bg-(--surface) p-6" role="status" aria-live="polite">
+          <div className="h-5 w-40 animate-pulse rounded bg-(--surface-2)" />
+          <div className="h-4 w-full animate-pulse rounded bg-(--surface-2)" />
+          <p className="text-sm text-(--muted)">Verifying your dashboard access...</p>
         </div>
       </div>
     );
