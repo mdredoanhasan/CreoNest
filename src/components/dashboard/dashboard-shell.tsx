@@ -146,8 +146,8 @@ export function DashboardShell({ role, title, children }: DashboardShellProps) {
             <b className="font-semibold">{title}</b>
           </div>
           <div className="flex items-center gap-2">
-            {mounted ? <button aria-label="Toggle theme" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} className="grid size-9 place-items-center rounded-lg border border-[var(--border)] text-[var(--muted)] hover:text-[var(--accent)]">{theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}</button> : null}
-            <button type="button" disabled={loggingOut} onClick={handleLogout} className="inline-flex h-9 items-center gap-2 rounded-lg border border-[var(--border)] px-3 text-sm font-medium text-[var(--muted)] transition hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:cursor-wait disabled:opacity-60">
+            {mounted ? <button aria-label="Toggle theme" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} className="grid size-9 place-items-center rounded-lg border border-border text-(--muted) hover:text-accent">{theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}</button> : null}
+            <button type="button" disabled={loggingOut} onClick={handleLogout} className="inline-flex h-9 items-center gap-2 rounded-lg border border-border px-3 text-sm font-medium text-(--muted) transition hover:border-accent hover:text-accent disabled:cursor-wait disabled:opacity-60">
               <LogOut size={16} /><span className="hidden sm:inline">{loggingOut ? "Logging out..." : "Logout"}</span>
             </button>
           </div>
