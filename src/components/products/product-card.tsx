@@ -54,11 +54,11 @@ export function ProductCard({ product, rank }: { product: Product; rank?: number
           <div><h3 className="text-base font-semibold leading-6">{product.name}</h3><p className="mt-1 text-xs text-(--muted)">by {product.sellerName} <span className="px-1">·</span> {product.fileType}</p></div>
           <span className="flex shrink-0 items-center gap-1 text-xs font-medium text-(--muted)"><Star size={14} fill="var(--star)" stroke="var(--star)" /> {product.reviewCount ? product.averageRating?.toFixed(1) : "New"}</span>
         </div>
-        <span className="mt-2 w-fit rounded-full border border-[var(--border)] px-2 py-1 text-[10px] text-[var(--muted)]">{product.licenseType ?? "License details on product page"}</span>
-        <div className="mt-auto flex translate-y-2 items-center justify-between pt-4 opacity-0 transition-[opacity,transform] duration-[180ms] group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100">
-          <span className="text-sm font-semibold text-[var(--accent)]">${price}{product.discountPrice ? <s className="ml-1 text-xs font-normal text-[var(--muted)]">${product.price}</s> : null}</span>
+        <span className="mt-2 w-fit rounded-full border border-border px-2 py-1 text-[10px] text-(--muted)">{product.licenseType ?? "License details on product page"}</span>
+        <div className="mt-auto flex translate-y-2 items-center justify-between pt-4 opacity-0 transition-[opacity,transform] duration-180 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100">
+          <span className="text-sm font-semibold text-accent">${price}{product.discountPrice ? <s className="ml-1 text-xs font-normal text-(--muted)">${product.price}</s> : null}</span>
           <div className="flex gap-2">
-            <button aria-label="Toggle wishlist" onClick={toggleWishlist} className={`grid size-9 place-items-center rounded-lg border border-[var(--border)] transition hover:border-[var(--accent)] hover:text-[var(--accent)] ${isWishlisted ? "text-[var(--accent)]" : "text-[var(--muted)]"}`}><Heart size={16} fill={isWishlisted ? "currentColor" : "none"} /></button>
+            <button aria-label="Toggle wishlist" onClick={toggleWishlist} className={`grid size-9 place-items-center rounded-lg border border-border transition hover:border-accent hover:text-accent ${isWishlisted ? "text-accent" : "text-(--muted)"}`}><Heart size={16} fill={isWishlisted ? "currentColor" : "none"} /></button>
           </div>
         </div>
       </div>
