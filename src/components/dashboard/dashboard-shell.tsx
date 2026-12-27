@@ -96,7 +96,7 @@ export function DashboardShell({ role, title, children }: DashboardShellProps) {
             <BrandIcon size={36} className="size-9 rounded-lg" />
           </Link>
           {!collapsed || mobileOpen ? <b className="font-semibold">PixelMart</b> : null}
-          <button type="button" className="ml-auto rounded-lg p-2 text-[var(--muted)] hover:bg-[var(--surface-2)] md:hidden" aria-label="Close dashboard navigation" onClick={() => setMobileOpen(false)}>
+          <button type="button" className="ml-auto rounded-lg p-2 text-(--muted) hover:bg-(--surface-2) md:hidden" aria-label="Close dashboard navigation" onClick={() => setMobileOpen(false)}>
             <X size={18} />
           </button>
         </div>
@@ -111,7 +111,7 @@ export function DashboardShell({ role, title, children }: DashboardShellProps) {
                 key={item}
                 href={href}
                 onClick={() => setMobileOpen(false)}
-                className={`block rounded-lg border-l-2 px-3 py-2.5 text-sm font-medium capitalize transition-colors ${active ? "border-[var(--accent)] bg-[var(--surface-2)] text-[var(--accent)]" : "border-transparent text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]"}`}
+                className={`block rounded-lg border-l-2 px-3 py-2.5 text-sm font-medium capitalize transition-colors ${active ? "border-accent bg-(--surface-2) text-accent" : "border-transparent text-(--muted) hover:bg-(--surface-2) hover:text-foreground"}`}
               >
                 {collapsed && !mobileOpen ? item[0].toUpperCase() : item.replace("/", " / ")}
               </Link>
