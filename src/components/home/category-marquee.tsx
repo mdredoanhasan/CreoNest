@@ -30,7 +30,7 @@ export function CategoryMarquee() {
               aria-hidden={duplicate}
             >
               {categories.map(({ name, icon: Icon, iconClass }) => (
-                <span key={name} className="inline-flex flex-none items-center gap-[9px] whitespace-nowrap text-[13px] font-medium uppercase tracking-[0.16em] text-[#9ca1ab]">
+                <span key={name} className="inline-flex flex-none items-center gap-2.25 whitespace-nowrap text-[13px] font-medium uppercase tracking-[0.16em] text-[#9ca1ab]">
                   <Icon className={`size-[17px] shrink-0 ${iconClass}`} aria-hidden="true" />
                   {name}
                 </span>
