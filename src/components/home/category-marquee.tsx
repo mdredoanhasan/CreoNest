@@ -20,7 +20,7 @@ const categories = [
 
 export function CategoryMarquee() {
   return (
-    <section className="group overflow-hidden rounded-lg bg-[#14161b] py-[14px]" aria-label="Product categories">
+    <section className="group overflow-hidden rounded-lg bg-[#14161b] py-3.5" aria-label="Product categories">
       <div className="overflow-hidden motion-reduce:overflow-x-auto">
         <div className="flex w-max gap-8 animate-category-marquee group-hover:[animation-play-state:paused] motion-reduce:animate-none">
           {[false, true].map((duplicate) => (
