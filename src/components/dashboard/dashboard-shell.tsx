@@ -137,10 +137,10 @@ export function DashboardShell({ role, title, children }: DashboardShellProps) {
       <div className={`transition-[padding] ${collapsed ? "md:pl-20" : "md:pl-64"}`}>
         <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-border bg-(--background)/90 px-4 backdrop-blur-xl md:px-5">
           <div className="flex items-center gap-3">
-            <button type="button" onClick={() => setMobileOpen(true)} className="rounded-lg border border-[var(--border)] p-2 text-[var(--muted)] hover:text-[var(--accent)] md:hidden" aria-label="Open dashboard navigation">
+            <button type="button" onClick={() => setMobileOpen(true)} className="rounded-lg border border-border p-2 text-(--muted) hover:text-accent md:hidden" aria-label="Open dashboard navigation">
               <Menu size={18} />
             </button>
-            <button type="button" onClick={() => setCollapsed((value) => !value)} className="hidden rounded-lg border border-[var(--border)] px-2.5 py-1.5 text-sm text-[var(--muted)] transition hover:text-[var(--accent)] md:inline-flex" aria-label={collapsed ? "Expand dashboard navigation" : "Collapse dashboard navigation"}>
+            <button type="button" onClick={() => setCollapsed((value) => !value)} className="hidden rounded-lg border border-border px-2.5 py-1.5 text-sm text-(--muted) transition hover:text-accent md:inline-flex" aria-label={collapsed ? "Expand dashboard navigation" : "Collapse dashboard navigation"}>
               <Menu size={18} />
             </button>
             <b className="font-semibold">{title}</b>
