@@ -118,11 +118,11 @@ export function DashboardShell({ role, title, children }: DashboardShellProps) {
             );
           })}
         </nav>
-        <div className={`absolute inset-x-3 bottom-3 rounded-xl border border-[var(--border)] bg-[var(--background)] p-3 ${collapsed && !mobileOpen ? "flex justify-center" : ""}`}>
+        <div className={`absolute inset-x-3 bottom-3 rounded-xl border border-border bg-background p-3 ${collapsed && !mobileOpen ? "flex justify-center" : ""}`}>
           {session.user.image ? (
             <MarketplaceImage src={session.user.image} alt="" width={36} height={36} className="size-9 rounded-full object-cover" />
           ) : (
-            <span className="grid size-9 place-items-center rounded-full bg-[var(--accent)] text-sm font-bold text-white">{session.user.name.slice(0, 1).toUpperCase()}</span>
+            <span className="grid size-9 place-items-center rounded-full bg-accent text-sm font-bold text-white">{session.user.name.slice(0, 1).toUpperCase()}</span>
           )}
           {!collapsed || mobileOpen ? (
             <div className="mt-2 min-w-0">
