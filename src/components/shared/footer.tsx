@@ -59,30 +59,30 @@ export function Footer() {
         </div>
         <div>
           <h3 className="font-semibold">Support</h3>
-          <div className="mt-4 flex flex-col gap-3 text-sm text-[var(--muted)]">
-            <Link className="hover:text-[var(--text)]" href="/contact">
+          <div className="mt-4 flex flex-col gap-3 text-sm text-(--muted)">
+            <Link className="hover:text-foreground" href="/contact">
               Contact
             </Link>
-            <Link className="hover:text-[var(--text)]" href="/privacy-policy">
+            <Link className="hover:text-foreground" href="/privacy-policy">
               Privacy Policy
             </Link>
-            <Link className="hover:text-[var(--text)]" href="/terms">
+            <Link className="hover:text-foreground" href="/terms">
               Terms &amp; Conditions
             </Link>
           </div>
         </div>
         <div>
           <h3 className="font-semibold">Get in touch</h3>
-          <div className="mt-4 flex flex-col gap-3 text-sm text-[var(--muted)]">
+          <div className="mt-4 flex flex-col gap-3 text-sm text-(--muted)">
             <a
               href="mailto:redoanhasan02@gmail.com"
-              className="inline-flex items-center gap-2 transition-colors hover:text-[var(--accent)]"
+              className="inline-flex items-center gap-2 transition-colors hover:text-accent"
             >
               <Mail size={16} aria-hidden="true" /> redoanhasan02@gmail.com
             </a>
             <a
               href="tel:+8801714701219"
-              className="inline-flex items-center gap-2 transition-colors hover:text-[var(--accent)]"
+              className="inline-flex items-center gap-2 transition-colors hover:text-accent"
             >
               <Phone size={16} aria-hidden="true" /> +880 1714701219
             </a>
@@ -90,7 +90,7 @@ export function Footer() {
               href="https://maps.google.com/?q=Mirpur%201%2C%20Dhaka%2C%20Bangladesh"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 transition-colors hover:text-[var(--accent)]"
+              className="inline-flex items-center gap-2 transition-colors hover:text-accent"
             >
               <MapPin size={16} aria-hidden="true" /> Mirpur 1, Dhaka,
               Bangladesh
@@ -104,7 +104,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`Visit PixelMart on ${name}`}
-                className="inline-flex size-10 items-center justify-center rounded-full border border-[var(--border)] text-[var(--muted)] transition duration-200 hover:-translate-y-1 hover:border-[#FB3C29] hover:text-[#FB3C29] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FB3C29]"
+                className="inline-flex size-10 items-center justify-center rounded-full border border-border text-(--muted) transition duration-200 hover:-translate-y-1 hover:border-[#FB3C29] hover:text-[#FB3C29] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FB3C29]"
               >
                 <Icon size={17} aria-hidden="true" />
               </a>
@@ -112,7 +112,7 @@ export function Footer() {
           </div>
         </div>
       </div>
-      <div className="border-t border-[var(--border)] px-4 py-5 text-center text-xs text-[var(--muted)]">
+      <div className="border-t border-border px-4 py-5 text-center text-xs text-(--muted)">
         © 2026 PixelMart. All rights reserved.
       </div>
     </footer>
