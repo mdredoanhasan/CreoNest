@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { Eye, EyeOff } from "lucide-react";
 import { toast } from "sonner";
 import { BrandIcon } from "@/components/shared/brand-icon";
 import { authClient } from "@/lib/auth-client";
@@ -25,6 +26,7 @@ export default function LoginPage() {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [errors, setErrors] = useState<LoginErrors>({});
+  const [passwordVisible, setPasswordVisible] = useState(false);
   const { data: session, isPending } = authClient.useSession();
 
   useEffect(() => {
@@ -106,7 +108,13 @@ export default function LoginPage() {
           {errors.email ? <p id="login-email-error" className="mt-1 text-sm font-medium text-[var(--accent)]" role="alert">{errors.email}</p> : null}
         </div>
         <div>
-          <label className="block text-sm font-medium">Password<input name="password" required type="password" autoComplete="current-password" aria-invalid={Boolean(errors.password)} aria-describedby={errors.password ? "login-password-error" : undefined} className="mt-2 h-11 w-full px-3" /></label>
+          <label htmlFor="login-password" className="block text-sm font-medium">Password</label>
+          <div className="relative mt-2">
+            <input id="login-password" name="password" required type={passwordVisible ? "text" : "password"} autoComplete="current-password" aria-invalid={Boolean(errors.password)} aria-describedby={errors.password ? "login-password-error" : undefined} className="h-11 w-full px-3 pr-12" />
+            <button type="button" onClick={() => setPasswordVisible((visible) => !visible)} aria-label={passwordVisible ? "Hide password" : "Show password"} aria-pressed={passwordVisible} className="absolute inset-y-0 right-0 inline-flex items-center px-3 text-[var(--muted)] hover:text-[var(--text)]">
+              {passwordVisible ? <EyeOff size={18} aria-hidden="true" /> : <Eye size={18} aria-hidden="true" />}
+            </button>
+          </div>
           {errors.password ? <p id="login-password-error" className="mt-1 text-sm font-medium text-[var(--accent)]" role="alert">{errors.password}</p> : null}
         </div>
         <button disabled={loading} className="brutal-button w-full rounded-lg py-3 disabled:opacity-60">{loading ? "Signing in..." : "Log in"}</button>
