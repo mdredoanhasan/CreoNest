@@ -8,7 +8,7 @@ import { toast } from "sonner";
 import { BrandIcon } from "@/components/shared/brand-icon";
 import { MarketplaceImage } from "@/components/shared/marketplace-image";
 import { authClient } from "@/lib/auth-client";
-import { getDashboardPath } from "@/lib/auth-redirect";
+import { getDashboardPathByRole } from "@/lib/auth-redirect";
 
 const publicLinks = [
   { href: "/", label: "Home" },
@@ -62,11 +62,11 @@ export function Navbar() {
     }
   }
 
-  const dashboardPath = getDashboardPath(session?.user.role);
+  const dashboardPath = getDashboardPathByRole(session?.user.role);
   const profilePath = getProfilePath(session?.user.role);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--bg)]/90 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b border-border bg-(--bg)/90 backdrop-blur-xl">
       <nav className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-3 px-4 md:px-6" aria-label="Main navigation">
         <Link href="/" className="flex shrink-0 items-center gap-2" aria-label="PixelMart home">
           <BrandIcon size={34} />
@@ -75,7 +75,7 @@ export function Navbar() {
 
         <div className="hidden items-center gap-6 md:flex">
           {publicLinks.map((link) => (
-            <Link key={link.href} href={link.href} className="text-sm font-medium text-[var(--muted)] transition hover:text-[var(--fg)]">
+            <Link key={link.href} href={link.href} className="text-sm font-medium text-(--muted) transition hover:text-(--fg)">
               {link.label}
             </Link>
           ))}
@@ -84,13 +84,13 @@ export function Navbar() {
         <div className="flex items-center gap-2">
           <button
             onClick={() => router.push("/explore")}
-            className="hidden rounded-full p-2 text-[var(--muted)] hover:bg-[var(--panel)] hover:text-[var(--fg)] sm:inline-flex"
+            className="hidden rounded-full p-2 text-(--muted) hover:bg-(--panel) hover:text-(--fg) sm:inline-flex"
             aria-label="Search products"
             title="Search products"
           >
             <SearchIcon />
           </button>
-          <Link href="/wishlist" className="hidden rounded-full p-2 text-[var(--muted)] hover:bg-[var(--panel)] hover:text-[var(--fg)] sm:inline-flex" aria-label="Wishlist" title="Wishlist">
+          <Link href="/wishlist" className="hidden rounded-full p-2 text-(--muted) hover:bg-[var(--panel)] hover:text-[var(--fg)] sm:inline-flex" aria-label="Wishlist" title="Wishlist">
             <HeartIcon />
           </Link>
           <Link href="/cart" className="rounded-full p-2 text-[var(--muted)] hover:bg-[var(--panel)] hover:text-[var(--fg)]" aria-label="Shopping cart" title="Shopping cart">

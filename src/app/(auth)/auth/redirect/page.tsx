@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
-import { getPostAuthPath } from "@/lib/auth-redirect";
+import { getDashboardPathByRole, getSafeRedirectPath } from "@/lib/auth-redirect";
 
 export default function AuthRedirectPage() {
   const router = useRouter();
@@ -17,7 +17,7 @@ export default function AuthRedirectPage() {
     }
 
     const redirect = new URLSearchParams(window.location.search).get("redirect");
-    router.replace(getPostAuthPath(session.user.role, redirect));
+    router.replace(getSafeRedirectPath(redirect) ?? getDashboardPathByRole(session.user.role));
   }, [isPending, router, session]);
 
   return (

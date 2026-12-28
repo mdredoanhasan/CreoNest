@@ -8,7 +8,7 @@ import { LogOut, Menu, Moon, Sun, X } from "lucide-react";
 import { BrandIcon } from "@/components/shared/brand-icon";
 import { MarketplaceImage } from "@/components/shared/marketplace-image";
 import { authClient } from "@/lib/auth-client";
-import { getDashboardPath } from "@/lib/auth-redirect";
+import { getDashboardPathByRole } from "@/lib/auth-redirect";
 import { toast } from "sonner";
 
 type DashboardShellProps = {
@@ -47,7 +47,7 @@ export function DashboardShell({ role, title, children }: DashboardShellProps) {
       return;
     }
     if (session.user.role !== role) {
-      router.replace(getDashboardPath(session.user.role));
+      router.replace(getDashboardPathByRole(session.user.role));
     }
   }, [isPending, role, router, session]);
 
