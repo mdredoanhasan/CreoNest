@@ -10,7 +10,7 @@ export default function ErrorPage({
   retry: () => void;
 }) {
   useEffect(() => {
-    console.error("Unexpected PixelMart route error:", error);
+    console.error("Unexpected Creonest route error:", error);
   }, [error]);
 
   const message = error instanceof Error ? error.message : null;
@@ -19,7 +19,7 @@ export default function ErrorPage({
     <div className="grid min-h-[70vh] place-items-center px-4">
       <div className="brutal-card max-w-xl p-8 text-center">
         <h1 className="text-5xl font-black">Something glitched</h1>
-        <p className="mt-3">PixelMart hit an unexpected error.</p>
+        <p className="mt-3">Creonest hit an unexpected error.</p>
         {process.env.NODE_ENV === "development" && message ? (
           <pre className="mt-4 overflow-auto rounded-md bg-black/10 p-3 text-left text-xs">
             {message}

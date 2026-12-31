@@ -3,7 +3,7 @@ import { isImgbbImage, isSupportedMarketplaceImage } from "@/lib/media";
 
 export function MarketplaceImage({ src, alt, style, unoptimized, ...props }: ImageProps) {
   const supported = typeof src !== "string" || isSupportedMarketplaceImage(src);
-  const safeSrc = supported ? src : "/pixelmart-icon.svg";
+  const safeSrc = supported ? src : "/creonest-icon.svg";
 
   return (
     <Image

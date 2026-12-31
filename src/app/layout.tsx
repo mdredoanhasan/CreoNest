@@ -13,9 +13,9 @@ const bodyFont = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "PixelMart | Digital Product Marketplace",
+  title: "Creonest | Digital Product Marketplace",
   description: "Discover and sell creative digital products.",
-  icons: { icon: "/pixelmart-icon.svg" },
+  icons: { icon: "/creonest-icon.svg" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

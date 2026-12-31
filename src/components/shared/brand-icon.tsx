@@ -8,7 +8,7 @@ type BrandIconProps = {
 export function BrandIcon({ size = 36, className }: BrandIconProps) {
   return (
     <Image
-      src="/pixelmart-icon.svg"
+      src="/creonest-icon.svg"
       alt=""
       width={size}
       height={size}

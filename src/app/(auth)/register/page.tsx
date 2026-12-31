@@ -186,7 +186,7 @@ export default function RegisterPage() {
 
   return (
     <div className="brutal-card w-full max-w-md p-7 md:p-8">
-      <Link href="/" className="flex items-center gap-2 text-lg font-bold"><BrandIcon size={32} className="size-8 rounded-md" />PixelMart</Link>
+      <Link href="/" className="flex items-center gap-2 text-lg font-bold"><BrandIcon size={32} className="size-8 rounded-md" />Creonest</Link>
       <h1 className="mt-7 text-3xl font-bold tracking-tight">Create your account</h1>
       <p className="mt-2 text-sm text-[var(--muted)]">Join the marketplace and discover your next favorite asset.</p>
       <form noValidate onSubmit={handleRegister} className="mt-6 space-y-4">

@@ -36,7 +36,7 @@ export function Footer() {
         <div>
           <h2 className="flex items-center gap-2 text-xl font-bold">
             <BrandIcon size={32} className="size-8 rounded-md" />
-            PixelMart
+            Creonest
           </h2>
           <p className="mt-4 max-w-xs text-sm leading-6 text-(--muted)">
             A marketplace for thoughtfully made digital products and the people
@@ -53,7 +53,7 @@ export function Footer() {
               Become a seller
             </Link>
             <Link className="hover:text-foreground" href="/about">
-              About PixelMart
+              About Creonest
             </Link>
           </div>
         </div>
@@ -103,7 +103,7 @@ export function Footer() {
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`Visit PixelMart on ${name}`}
+                aria-label={`Visit Creonest on ${name}`}
                 className="inline-flex size-10 items-center justify-center rounded-full border border-border text-(--muted) transition duration-200 hover:-translate-y-1 hover:border-[#FB3C29] hover:text-[#FB3C29] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FB3C29]"
               >
                 <Icon size={17} aria-hidden="true" />
@@ -113,7 +113,7 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-border px-4 py-5 text-center text-xs text-(--muted)">
-        © 2026 PixelMart. All rights reserved.
+        © 2026 Creonest. All rights reserved.
       </div>
     </footer>
   );

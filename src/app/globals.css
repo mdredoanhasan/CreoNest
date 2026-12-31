@@ -13,6 +13,8 @@
   --accent-glow: rgb(251 60 41 / 35%);
   --star: #ffb020;
   --success: #22c55e;
+  --hero-dot: rgb(255 255 255 / 14%);
+  --hero-glow: rgb(119 74 255 / 18%);
 
   /* shadcn/ui tokens */
   --primary: var(--accent);
@@ -48,6 +50,8 @@
   --muted: #6b6b7a;
   --accent-glow: rgb(251 60 41 / 22%);
   --shadow: 0 12px 32px rgb(17 17 20 / 8%);
+  --hero-dot: rgb(17 17 20 / 12%);
+  --hero-glow: rgb(251 60 41 / 11%);
 }
 
 @theme inline {
@@ -74,6 +78,7 @@
 @theme {
   --animate-category-marquee: category-marquee 70s linear infinite;
   --animate-ken-burns: ken-burns 24s ease-in-out infinite alternate;
+  --animate-hero-drift: hero-drift 32s linear infinite;
   --animate-editorial-scroll-up: editorial-scroll-up 88s linear infinite;
   --animate-editorial-scroll-down: editorial-scroll-down 96s linear infinite;
   --animate-editorial-scroll-left: editorial-scroll-left 100s linear infinite;
@@ -85,6 +90,10 @@
 
   @keyframes ken-burns {
     to { transform: scale(1.08); }
+  }
+
+  @keyframes hero-drift {
+    to { background-position: 40px 40px; }
   }
 
   @keyframes editorial-scroll-up {
@@ -99,6 +108,242 @@
   @keyframes editorial-scroll-left {
     to { transform: translateX(-50%); }
   }
+}
+
+.hero-dot-field {
+  background-image: radial-gradient(circle, var(--hero-dot) 1px, transparent 1.25px);
+  background-size: 40px 40px;
+}
+
+.hero-photo-overlay {
+  background-image:
+    linear-gradient(to right, rgb(10 10 15 / 95%), rgb(10 10 15 / 82%) 52%, rgb(10 10 15 / 58%)),
+    linear-gradient(to top, var(--background), transparent 62%, rgb(0 0 0 / 20%));
+}
+
+.light .hero-photo-overlay {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 94%), rgb(255 255 255 / 86%) 52%, rgb(255 255 255 / 70%)),
+    linear-gradient(to top, var(--background), transparent 62%, rgb(255 255 255 / 25%));
+}
+
+.hero-ambient {
+  background-image: radial-gradient(ellipse at 72% 46%, var(--hero-glow), transparent 38%);
+}
+
+.stage {
+  --card: var(--surface);
+  --line: var(--border);
+  --red: var(--accent);
+  color: var(--text);
+  width: 100%;
+  max-width: 460px;
+  aspect-ratio: 1;
+  position: relative;
+  container-type: inline-size;
+}
+
+.dark .stage {
+  --card: #191b25;
+  --line: rgb(255 255 255 / 12%);
+  color: #fff;
+}
+
+.light .stage {
+  --card: #fff;
+  --line: rgb(0 0 0 / 8%);
+  color: #14151a;
+}
+
+.stage .p {
+  position: absolute;
+  box-sizing: border-box;
+  border-radius: 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: 0 14px 36px #0003;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font: 700 3.6cqw monospace;
+  animation: creoSnap 8s cubic-bezier(.3, 1.3, .5, 1) infinite backwards;
+  animation-delay: 0s !important;
+}
+
+.stage .p:nth-child(1) {
+  left: 7%;
+  top: 7%;
+  width: 86%;
+  height: 13%;
+  --x: 0px;
+  --y: -80%;
+  --r: -8deg;
+  justify-content: center;
+  gap: 2%;
+}
+
+.stage-logo {
+  width: 5.2cqw;
+  height: 5.2cqw;
+  flex: 0 0 auto;
+  border-radius: 22%;
+}
+
+.stage-wordmark {
+  font-family: var(--font-display), sans-serif;
+  font-size: 4.4cqw;
+  font-weight: 800;
+  letter-spacing: -0.07em;
+}
+
+.stage .p:nth-child(2) {
+  left: 7%;
+  top: 23%;
+  width: 52%;
+  height: 36%;
+  --x: -90%;
+  --y: 10%;
+  --r: -18deg;
+  background: linear-gradient(135deg, #ff6a4d, #d92d20);
+  color: #fff;
+}
+
+.stage .p:nth-child(3) {
+  left: 62%;
+  top: 23%;
+  width: 31%;
+  height: 36%;
+  --x: 110%;
+  --y: -20%;
+  --r: 20deg;
+}
+
+.stage .p:nth-child(4) {
+  left: 7%;
+  top: 62%;
+  width: 31%;
+  height: 31%;
+  --x: -60%;
+  --y: 110%;
+  --r: 24deg;
+}
+
+.stage .p:nth-child(5) {
+  left: 41%;
+  top: 62%;
+  width: 52%;
+  height: 14%;
+  --x: 120%;
+  --y: 40%;
+  --r: -14deg;
+}
+
+.stage .p:nth-child(6) {
+  left: 41%;
+  top: 79%;
+  width: 52%;
+  height: 14%;
+  --x: 30%;
+  --y: 140%;
+  --r: 12deg;
+  background: #14806a;
+  color: #fff;
+}
+
+.stage .stage-product {
+  justify-content: stretch;
+  padding: 0;
+  color: #fff;
+}
+
+.stage .stage-code,
+.stage .stage-ebook {
+  justify-content: stretch;
+  padding: 0;
+  color: #fff;
+}
+
+.stage-tile-shade {
+  position: absolute;
+  inset: 30% 0 0;
+  background: linear-gradient(to bottom, transparent, rgb(0 0 0 / 82%));
+}
+
+.stage-tile-copy {
+  position: absolute;
+  inset: auto 6% 6%;
+  display: grid;
+  gap: 2%;
+  text-align: left;
+  text-shadow: 0 1px 5px #000;
+}
+
+.stage-tile-copy span {
+  font-size: 2cqw;
+  line-height: 1.15;
+}
+
+.stage-tile-copy strong {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 2.6cqw;
+  line-height: 1.15;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.stage-product-details {
+  position: absolute;
+  inset: auto 5% 5%;
+  display: grid;
+  gap: 2%;
+  text-align: left;
+  text-shadow: 0 1px 5px #000;
+}
+
+.stage-product-shade {
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(to bottom, transparent, rgb(0 0 0 / 78%));
+}
+
+.stage-product-details span {
+  font-size: 2.2cqw;
+  text-transform: uppercase;
+}
+
+.stage-product-details strong {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 3cqw;
+  line-height: 1.15;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.stage .done {
+  position: absolute;
+  inset: 3% 3%;
+  border: 2px dashed var(--red);
+  border-radius: 22px;
+  animation: creoDone 8s infinite;
+}
+
+@keyframes creoSnap {
+  0% { transform: translate(var(--x), var(--y)) rotate(var(--r)); opacity: 0; }
+  25%, 80% { transform: none; opacity: 1; }
+  95%, 100% { transform: translate(var(--x), var(--y)) rotate(var(--r)); opacity: 0; }
+}
+
+@keyframes creoDone {
+  0%, 28%, 80%, 100% { opacity: 0; transform: scale(1.06); }
+  36%, 72% { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage * { animation: none !important; }
+  .stage .done { display: none; }
 }
 
 @layer base {

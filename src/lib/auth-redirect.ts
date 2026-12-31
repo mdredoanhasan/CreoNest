@@ -6,9 +6,9 @@ export function getDashboardPathByRole(role: string | null | undefined) {
 
 export function getSafeRedirectPath(redirect: string | null | undefined) {
   if (redirect?.startsWith("/") && !redirect.startsWith("//")) {
-    const url = new URL(redirect, "https://pixelmart.invalid");
+    const url = new URL(redirect, "https://creonest.invalid");
     const isAuthRoute = /^\/(login|register|auth\/redirect)(\/|$)/.test(url.pathname);
-    if (url.origin === "https://pixelmart.invalid" && !isAuthRoute) {
+    if (url.origin === "https://creonest.invalid" && !isAuthRoute) {
       return `${url.pathname}${url.search}${url.hash}`;
     }
   }

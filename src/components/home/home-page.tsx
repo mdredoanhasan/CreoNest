@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -13,9 +13,10 @@ import {
   WandSparkles,
   Zap,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { SearchBar } from "./search-bar";
 import { CategoryMarquee } from "./category-marquee";
+import { CreonestAnimation } from "./creonest-animation";
 import { ProductCard } from "@/components/products/product-card";
 import { MarketplaceImage } from "@/components/shared/marketplace-image";
 import { useApiQuery } from "@/lib/use-api-query";
@@ -23,6 +24,12 @@ import { getMediaUrl } from "@/lib/media";
 import type { Product } from "@/types";
 
 const words = ["Templates", "UI Kits", "E-books", "Icons"];
+const categoryEntranceOffsets = [
+  { x: -180, y: -120, rotate: -12 },
+  { x: 180, y: -120, rotate: 12 },
+  { x: 180, y: 120, rotate: 16 },
+  { x: -180, y: 120, rotate: -16 },
+];
 
 type HomeEditorialNote = {
   _id: string;
@@ -92,6 +99,11 @@ function formatCountdown(milliseconds: number) {
 export function HomePage() {
   const [wordIndex, setWordIndex] = useState(0);
   const [countdown, setCountdown] = useState("--:--:--");
+  const categorySectionRef = useRef<HTMLElement | null>(null);
+  const [categoriesVisible, setCategoriesVisible] = useState(false);
+  const [trendingMarqueePaused, setTrendingMarqueePaused] = useState(false);
+  const trendingScrollTimeoutRef = useRef<number | null>(null);
+  const shouldReduceMotion = useReducedMotion();
   const {
     data: catalog,
     error: catalogError,
@@ -121,6 +133,7 @@ export function HomePage() {
   } = useApiQuery<HomeStats>("/api/stats");
   const products = catalog?.products ?? [];
   const asset = assetOfDayData?.asset ?? null;
+  const heroProduct = asset ?? products[0];
   const categories = categoryData?.categories ?? [];
   const editorialNotes = editorialData?.reviews ?? [];
   const editorialColumns = [0, 1, 2]
@@ -133,6 +146,37 @@ export function HomePage() {
       creatorsById.set(creatorId, product);
   }
   const creators = Array.from(creatorsById.values()).slice(0, 5);
+
+  useEffect(() => {
+    const section = categorySectionRef.current;
+    if (!section) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setCategoriesVisible(entry.isIntersecting),
+      { threshold: 0 },
+    );
+
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(
+    () => () => {
+      if (trendingScrollTimeoutRef.current !== null)
+        window.clearTimeout(trendingScrollTimeoutRef.current);
+    },
+    [],
+  );
+
+  function handleTrendingScroll() {
+    setTrendingMarqueePaused(true);
+    if (trendingScrollTimeoutRef.current !== null)
+      window.clearTimeout(trendingScrollTimeoutRef.current);
+    trendingScrollTimeoutRef.current = window.setTimeout(() => {
+      setTrendingMarqueePaused(false);
+      trendingScrollTimeoutRef.current = null;
+    }, 800);
+  }
 
   useEffect(() => {
     const interval = window.setInterval(
@@ -157,7 +201,7 @@ export function HomePage() {
 
   return (
     <>
-      <section className="relative isolate flex min-h-170 items-center overflow-hidden md:min-h-190">
+      <section className="relative isolate flex min-h-170 items-center overflow-hidden bg-[var(--background)] md:min-h-190">
         <Image
           src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=2200&q=90"
           alt=""
@@ -166,89 +210,65 @@ export function HomePage() {
           sizes="100vw"
           className="animate-ken-burns -z-20 object-cover object-center motion-reduce:animate-none"
         />
-        <div className="absolute inset-0 -z-10 bg-linear-to-r from-[#0a0a0f]/95 via-[#0a0a0f]/82 to-[#0a0a0f]/58" />
-        <div className="absolute inset-0 -z-10 bg-linear-to-t from-background via-transparent to-black/20" />
+        <div className="hero-photo-overlay absolute inset-0 -z-10" />
+        <div className="hero-dot-field absolute inset-y-0 right-0 -z-10 w-full animate-hero-drift opacity-55 motion-reduce:animate-none lg:w-[58%]" />
+        <div className="hero-ambient absolute inset-0 -z-10" />
+        <div className="absolute inset-x-0 bottom-0 -z-10 h-24 bg-linear-to-t from-background to-transparent" />
         <div className="mx-auto grid w-full max-w-7xl items-center gap-8 px-4 py-20 lg:grid-cols-[1.05fr_.95fr]">
           <div className="max-w-2xl">
             <motion.p
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              className="mb-5 text-xs font-semibold uppercase tracking-[.24em] text-white/70"
+              className="mb-5 text-xs font-semibold uppercase tracking-[.24em] text-(--muted)"
             >
-              A marketplace for digital makers
+              Independent finds for curious minds
             </motion.p>
             <motion.h1
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45 }}
-              className="text-5xl font-bold leading-[1.08] tracking-tight text-white sm:text-6xl lg:text-7xl"
+              className="text-5xl font-bold leading-[1.08] tracking-tight text-(--text) sm:text-6xl lg:text-7xl"
             >
-              Find the pieces
+              Your next idea
               <br />
-              for your next{" "}
+              starts with{" "}
               <span className="text-accent">{words[wordIndex]}.</span>
             </motion.h1>
-            <p className="mt-6 max-w-xl text-base leading-7 text-white/70 md:text-lg">
-              Design assets, code and creative tools made by independent
-              creators. Find a better starting point.
+            <p className="mt-6 max-w-xl text-base leading-7 text-(--muted) md:text-lg">
+              Fresh digital goods, made by independent creators. Find the
+              little spark that turns a good idea into your next big thing.
             </p>
             <div className="mt-8 max-w-xl">
               <SearchBar />
             </div>
-            <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm text-white/75">
+            <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm text-(--muted)">
               <span>
-                <b className="text-white">
+                <b className="text-(--text)">
                   {statsLoading
                     ? "..."
                     : statsError
                       ? "Unavailable"
                       : (stats?.assetCount ?? 0).toLocaleString()}
                 </b>{" "}
-                digital assets
+                creator-made assets
               </span>
               <span>
-                <b className="text-white">
+                <b className="text-(--text)">
                   {statsLoading
                     ? "..."
                     : statsError
                       ? "Unavailable"
                       : (stats?.creatorCount ?? 0).toLocaleString()}
                 </b>{" "}
-                creators
+                independent creators
               </span>
               <span className="flex items-center gap-1">
                 <Check size={15} className="text-(--success)" /> Secure checkout
               </span>
             </div>
           </div>
-          <div className="relative hidden h-107.5 lg:block">
-            {products.slice(0, 3).map((product, index) => (
-              <motion.div
-                key={product._id}
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.2 + index * 0.12 }}
-                className={`absolute overflow-hidden rounded-xl border border-white/15 bg-(--surface) shadow-2xl ${index === 0 ? "left-4 top-12 w-56 rotate-[-5deg]" : index === 1 ? "right-2 top-6 z-10 w-72" : "bottom-5 left-24 w-64 rotate-3"}`}
-              >
-                <div className="relative aspect-4/3">
-                  <MarketplaceImage
-                    src={getMediaUrl(product.thumbnail)}
-                    alt={product.name}
-                    fill
-                    sizes="300px"
-                    className="object-cover"
-                  />
-                </div>
-                <div className="flex items-center justify-between p-3">
-                  <span className="truncate text-sm font-medium text-white">
-                    {product.name}
-                  </span>
-                  <span className="ml-3 text-sm font-semibold text-accent">
-                    ${product.discountPrice ?? product.price}
-                  </span>
-                </div>
-              </motion.div>
-            ))}
+          <div className="mx-auto w-full max-w-[460px]">
+            <CreonestAnimation product={heroProduct} products={products} />
           </div>
         </div>
       </section>
@@ -450,40 +470,58 @@ export function HomePage() {
               {catalogError}
             </p>
           ) : products.length ? (
-            <div className="flex snap-x gap-5 overflow-x-auto pb-5">
-              {products.slice(0, 8).map((product, index) => (
-                <article
-                  key={product._id}
-                  className="relative min-w-70 snap-start overflow-hidden rounded-xl border border-border bg-background sm:min-w-85"
-                >
-                  <span className="pointer-events-none absolute -left-2 -top-5 z-10 text-8xl font-bold text-white/10">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <div className="relative aspect-4/3">
-                    <MarketplaceImage
-                      src={getMediaUrl(product.thumbnail)}
-                      alt={product.name}
-                      fill
-                      sizes="340px"
-                      className="object-cover"
-                    />
+            <div
+              className="snap-x overflow-x-auto pb-5"
+              onScroll={handleTrendingScroll}
+            >
+              <div
+                className="flex w-max animate-editorial-scroll-left motion-reduce:animate-none"
+                style={{
+                  animationPlayState: trendingMarqueePaused ? "paused" : "running",
+                }}
+              >
+                {[0, 1].map((copyIndex) => (
+                  <div
+                    key={copyIndex}
+                    className="flex shrink-0 gap-5 pr-5"
+                    aria-hidden={copyIndex === 1}
+                  >
+                    {products.slice(0, 8).map((product, index) => (
+                      <article
+                        key={product._id}
+                        className="relative min-w-70 snap-start overflow-hidden rounded-xl border border-border bg-background sm:min-w-85"
+                      >
+                        <span className="pointer-events-none absolute -left-2 -top-5 z-10 text-8xl font-bold text-white/10">
+                          {String(index + 1).padStart(2, "0")}
+                        </span>
+                        <div className="relative aspect-4/3">
+                          <MarketplaceImage
+                            src={getMediaUrl(product.thumbnail)}
+                            alt={product.name}
+                            fill
+                            sizes="340px"
+                            className="object-cover"
+                          />
+                        </div>
+                        <div className="p-4">
+                          <h3 className="font-semibold">{product.name}</h3>
+                          <p className="mt-1 text-xs text-(--muted)">
+                            {product.totalSales ?? 0} sales
+                          </p>
+                          <div className="mt-3 h-1 overflow-hidden rounded-full bg-(--surface-2)">
+                            <div
+                              className="h-full rounded-full bg-accent"
+                              style={{
+                                width: `${Math.min(product.totalSales ?? 0, 100)}%`,
+                              }}
+                            />
+                          </div>
+                        </div>
+                      </article>
+                    ))}
                   </div>
-                  <div className="p-4">
-                    <h3 className="font-semibold">{product.name}</h3>
-                    <p className="mt-1 text-xs text-(--muted)">
-                      {product.totalSales ?? 0} sales
-                    </p>
-                    <div className="mt-3 h-1 overflow-hidden rounded-full bg-(--surface-2)">
-                      <div
-                        className="h-full rounded-full bg-accent"
-                        style={{
-                          width: `${Math.min(product.totalSales ?? 0, 100)}%`,
-                        }}
-                      />
-                    </div>
-                  </div>
-                </article>
-              ))}
+                ))}
+              </div>
             </div>
           ) : (
             <p className="text-sm text-(--muted)">No trending products yet.</p>
@@ -491,7 +529,7 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-16 md:py-24">
+      <section ref={categorySectionRef} className="mx-auto max-w-7xl px-4 py-16 md:py-24">
         <div className="mb-8">
           <p className="text-xs font-semibold uppercase tracking-[.2em] text-accent">
             Explore by type
@@ -508,34 +546,49 @@ export function HomePage() {
           </p>
         ) : categories.length ? (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {categories.map(({ name, thumbnail, count }) => (
-              <Link
-                href={`/explore?category=${encodeURIComponent(name)}`}
+            {categories.map(({ name, thumbnail, count }, index) => (
+              <motion.div
                 key={name}
-                className="group relative aspect-4/3 overflow-hidden rounded-xl border border-border"
+                initial="hidden"
+                animate={shouldReduceMotion || categoriesVisible ? "visible" : "hidden"}
+                variants={{
+                  hidden: {
+                    opacity: 0,
+                    ...categoryEntranceOffsets[index % categoryEntranceOffsets.length],
+                  },
+                  visible: { opacity: 1, x: 0, y: 0, rotate: 0 },
+                }}
+                transition={{
+                  duration: shouldReduceMotion ? 0 : 0.9,
+                  ease: [0.3, 1.3, 0.5, 1],
+                }}
               >
-                {" "}
-                <MarketplaceImage
-                  src={thumbnail}
-                  alt=""
-                  fill
-                  sizes="(max-width: 768px) 50vw, 25vw"
-                  className="object-cover transition-transform duration-500 ease-[cubic-bezier(.2,.7,.2,1)] group-hover:scale-[1.045]"
-                />
-                <div className="absolute inset-0 bg-linear-to-t from-black/85 via-black/20 to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-4 text-white">
-                  <div>
-                    <h3 className="font-semibold">{name}</h3>
-                    <p className="mt-2 text-xs text-white/60">
-                      {count} products
-                    </p>
-                  </div>
-                  <ArrowUpRight
-                    className="translate-y-2 opacity-0 transition group-hover:translate-y-0 group-hover:opacity-100"
-                    size={18}
+                <Link
+                  href={`/explore?category=${encodeURIComponent(name)}`}
+                  className="group relative block aspect-4/3 overflow-hidden rounded-xl border border-border"
+                >
+                  <MarketplaceImage
+                    src={thumbnail}
+                    alt=""
+                    fill
+                    sizes="(max-width: 768px) 50vw, 25vw"
+                    className="object-cover transition-transform duration-500 ease-[cubic-bezier(.2,.7,.2,1)] group-hover:scale-[1.045]"
                   />
-                </div>
-              </Link>
+                  <div className="absolute inset-0 bg-linear-to-t from-black/85 via-black/20 to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-4 text-white">
+                    <div>
+                      <h3 className="font-semibold">{name}</h3>
+                      <p className="mt-2 text-xs text-white/60">
+                        {count} products
+                      </p>
+                    </div>
+                    <ArrowUpRight
+                      className="translate-y-2 opacity-0 transition group-hover:translate-y-0 group-hover:opacity-100"
+                      size={18}
+                    />
+                  </div>
+                </Link>
+              </motion.div>
             ))}
           </div>
         ) : (
@@ -607,7 +660,7 @@ export function HomePage() {
               Made for your workflow
             </p>
             <h2 className="mt-2 text-3xl font-bold tracking-tight">
-              Why choose PixelMart
+              Why choose Creonest
             </h2>
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -659,7 +712,7 @@ export function HomePage() {
         <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 md:py-20 lg:min-h-190 lg:grid-cols-[.8fr_1.2fr] lg:items-center lg:gap-14 lg:py-24">
           <div className="relative z-10 max-w-xl">
             <p className="text-xs font-semibold uppercase tracking-[.22em] text-accent">
-              PixelMart Studio · Editorial
+              Creonest Studio · Editorial
             </p>
             <h2 className="mt-4 text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
               A closer look at{" "}
@@ -757,7 +810,7 @@ export function HomePage() {
 
               <ul
                 className="sr-only"
-                aria-label="PixelMart Studio editorial notes"
+                aria-label="Creonest Studio editorial notes"
               >
                 {editorialNotes.map((note) => (
                   <li key={note._id}>
