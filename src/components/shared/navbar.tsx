@@ -66,7 +66,7 @@ export function Navbar() {
   const profilePath = getProfilePath(session?.user.role);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-(--bg)/90 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b border-border bg-(--background)">
       <nav className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-3 px-4 md:px-6" aria-label="Main navigation">
         <Link href="/" className="flex shrink-0 items-center gap-2" aria-label="Creonest home">
           <BrandIcon size={34} />
@@ -75,7 +75,7 @@ export function Navbar() {
 
         <div className="hidden items-center gap-6 md:flex">
           {publicLinks.map((link) => (
-            <Link key={link.href} href={link.href} className="text-sm font-medium text-(--muted) transition hover:text-(--fg)">
+            <Link key={link.href} href={link.href} className="text-sm font-medium text-(--muted) transition hover:text-(--text)">
               {link.label}
             </Link>
           ))}
@@ -84,21 +84,21 @@ export function Navbar() {
         <div className="flex items-center gap-2">
           <button
             onClick={() => router.push("/explore")}
-            className="hidden rounded-full p-2 text-(--muted) hover:bg-(--panel) hover:text-(--fg) sm:inline-flex"
+            className="hidden rounded-full p-2 text-(--muted) hover:bg-(--surface-2) hover:text-(--text) sm:inline-flex"
             aria-label="Search products"
             title="Search products"
           >
             <SearchIcon />
           </button>
-          <Link href="/wishlist" className="hidden rounded-full p-2 text-(--muted) hover:bg-[var(--panel)] hover:text-[var(--fg)] sm:inline-flex" aria-label="Wishlist" title="Wishlist">
+          <Link href="/wishlist" className="hidden rounded-full p-2 text-(--muted) hover:bg-(--surface-2) hover:text-(--text) sm:inline-flex" aria-label="Wishlist" title="Wishlist">
             <HeartIcon />
           </Link>
-          <Link href="/cart" className="rounded-full p-2 text-[var(--muted)] hover:bg-[var(--panel)] hover:text-[var(--fg)]" aria-label="Shopping cart" title="Shopping cart">
+          <Link href="/cart" className="rounded-full p-2 text-(--muted) hover:bg-(--surface-2) hover:text-(--text)" aria-label="Shopping cart" title="Shopping cart">
             <CartIcon />
           </Link>
           <button
             onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-            className="rounded-full p-2 text-[var(--muted)] hover:bg-[var(--panel)] hover:text-[var(--fg)]"
+            className="rounded-full p-2 text-(--muted) hover:bg-(--surface-2) hover:text-(--text)"
             aria-label={mounted ? `Switch to ${theme === "dark" ? "light" : "dark"} theme` : "Toggle color theme"}
             title={mounted ? `Switch to ${theme === "dark" ? "light" : "dark"} theme` : "Toggle color theme"}
           >
@@ -109,7 +109,7 @@ export function Navbar() {
             <div className="relative hidden md:block">
               <button
                 onClick={() => setAccountOpen(!accountOpen)}
-                className="flex items-center gap-2 rounded-full border border-[var(--border)] py-1 pl-1 pr-3 text-sm hover:bg-[var(--panel)]"
+                className="flex items-center gap-2 rounded-full border border-(--border) py-1 pl-1 pr-3 text-sm hover:bg-(--surface-2)"
                 aria-expanded={accountOpen}
                 aria-haspopup="menu"
               >
@@ -118,15 +118,15 @@ export function Navbar() {
                 <ChevronIcon />
               </button>
               {accountOpen ? (
-                <div className="absolute right-0 top-full mt-2 w-56 rounded-xl border border-[var(--border)] bg-[var(--panel)] p-2 shadow-xl" role="menu">
-                  <div className="border-b border-[var(--border)] px-3 py-2">
+                <div className="absolute right-0 top-full mt-2 w-56 rounded-xl border border-(--border) bg-(--surface) p-2 shadow-xl" role="menu">
+                  <div className="border-b border-(--border) px-3 py-2">
                     <p className="truncate text-sm font-semibold">{session.user.name}</p>
                     <p className="truncate text-xs text-[var(--muted)]">{session.user.email}</p>
                   </div>
                   <AccountLink href={dashboardPath} onClick={() => setAccountOpen(false)}>Dashboard</AccountLink>
                   {profilePath ? <AccountLink href={profilePath} onClick={() => setAccountOpen(false)}>Profile settings</AccountLink> : null}
                   <button
-                    className="mt-1 w-full rounded-lg px-3 py-2 text-left text-sm text-red-500 hover:bg-[var(--bg)] disabled:opacity-50"
+                    className="mt-1 w-full rounded-lg px-3 py-2 text-left text-sm text-red-500 hover:bg-(--surface-2) disabled:opacity-50"
                     onClick={handleLogout}
                     disabled={loggingOut}
                     role="menuitem"
@@ -137,16 +137,16 @@ export function Navbar() {
               ) : null}
             </div>
           ) : isPending ? (
-            <span className="hidden h-9 w-24 animate-pulse rounded-full bg-[var(--panel)] md:block" aria-label="Loading account" />
+            <span className="hidden h-9 w-24 animate-pulse rounded-full bg-(--surface-2) md:block" aria-label="Loading account" />
           ) : (
             <div className="hidden items-center gap-2 md:flex">
-              <Link href="/login" className="rounded-full px-3 py-2 text-sm font-medium hover:bg-[var(--panel)]">Log in</Link>
+              <Link href="/login" className="rounded-full px-3 py-2 text-sm font-medium hover:bg-(--surface-2)">Log in</Link>
               <Link href="/register" className="rounded-full bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-white hover:opacity-90">Sign up</Link>
             </div>
           )}
 
           <button
-            className="rounded-full p-2 hover:bg-[var(--panel)] md:hidden"
+            className="rounded-full p-2 hover:bg-(--surface-2) md:hidden"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={mobileOpen}
@@ -158,32 +158,32 @@ export function Navbar() {
       </nav>
 
       {mobileOpen ? (
-        <div id="mobile-navigation" className="border-t border-[var(--border)] bg-[var(--bg)] px-4 py-3 md:hidden">
+        <div id="mobile-navigation" className="border-t border-(--border) bg-(--background) px-4 py-3 md:hidden">
           <div className="mx-auto flex max-w-7xl flex-col gap-1">
             {publicLinks.map((link) => (
-              <Link key={link.href} href={link.href} onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-3 text-sm font-medium hover:bg-[var(--panel)]">
+              <Link key={link.href} href={link.href} onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-3 text-sm font-medium hover:bg-(--surface-2)">
                 {link.label}
               </Link>
             ))}
-            <Link href="/explore" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-3 text-sm font-medium hover:bg-[var(--panel)]">Search products</Link>
-            <Link href="/wishlist" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-3 text-sm font-medium hover:bg-[var(--panel)]">Wishlist</Link>
+            <Link href="/explore" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-3 text-sm font-medium hover:bg-(--surface-2)">Search products</Link>
+            <Link href="/wishlist" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-3 text-sm font-medium hover:bg-(--surface-2)">Wishlist</Link>
             {session ? (
               <>
-                <div className="my-1 border-t border-[var(--border)]" />
+                <div className="my-1 border-t border-(--border)" />
                 <p className="px-3 pt-2 text-sm font-semibold">{session.user.name}</p>
-                <p className="truncate px-3 text-xs text-[var(--muted)]">{session.user.email}</p>
-                <Link href={dashboardPath} onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-3 text-sm font-medium hover:bg-[var(--panel)]">Dashboard</Link>
-                {profilePath ? <Link href={profilePath} onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-3 text-sm font-medium hover:bg-[var(--panel)]">Profile settings</Link> : null}
-                <button onClick={handleLogout} disabled={loggingOut} className="rounded-lg px-3 py-3 text-left text-sm font-medium text-red-500 hover:bg-[var(--panel)] disabled:opacity-50">
+                <p className="truncate px-3 text-xs text-(--muted)">{session.user.email}</p>
+                <Link href={dashboardPath} onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-3 text-sm font-medium hover:bg-(--surface-2)">Dashboard</Link>
+                {profilePath ? <Link href={profilePath} onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-3 text-sm font-medium hover:bg-(--surface-2)">Profile settings</Link> : null}
+                <button onClick={handleLogout} disabled={loggingOut} className="rounded-lg px-3 py-3 text-left text-sm font-medium text-red-500 hover:bg-(--surface-2) disabled:opacity-50">
                   {loggingOut ? "Signing out..." : "Sign out"}
                 </button>
               </>
             ) : isPending ? (
-              <p className="px-3 py-3 text-sm text-[var(--muted)]" role="status">Loading account...</p>
+              <p className="px-3 py-3 text-sm text-(--muted)" role="status">Loading account...</p>
             ) : (
               <>
-                <Link href="/login" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-3 text-sm font-medium hover:bg-[var(--panel)]">Log in</Link>
-                <Link href="/register" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-3 text-sm font-medium hover:bg-[var(--panel)]">Create an account</Link>
+                <Link href="/login" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-3 text-sm font-medium hover:bg-(--surface-2)">Log in</Link>
+                <Link href="/register" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-3 text-sm font-medium hover:bg-(--surface-2)">Create an account</Link>
               </>
             )}
           </div>
@@ -201,7 +201,7 @@ function AccountAvatar({ image, name }: { image?: string | null; name: string })
 }
 
 function AccountLink({ href, onClick, children }: { href: string; onClick: () => void; children: React.ReactNode }) {
-  return <Link href={href} onClick={onClick} className="block rounded-lg px-3 py-2 text-sm hover:bg-[var(--bg)]" role="menuitem">{children}</Link>;
+  return <Link href={href} onClick={onClick} className="block rounded-lg px-3 py-2 text-sm hover:bg-(--surface-2)" role="menuitem">{children}</Link>;
 }
 
 function SearchIcon() {
