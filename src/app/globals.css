@@ -134,7 +134,6 @@
 .stage {
   --card: var(--surface);
   --line: var(--border);
-  --red: var(--accent);
   color: var(--text);
   width: 100%;
   max-width: 460px;
@@ -322,28 +321,14 @@
   -webkit-line-clamp: 2;
 }
 
-.stage .done {
-  position: absolute;
-  inset: 3% 3%;
-  border: 2px dashed var(--red);
-  border-radius: 22px;
-  animation: creoDone 8s infinite;
-}
-
 @keyframes creoSnap {
   0% { transform: translate(var(--x), var(--y)) rotate(var(--r)); opacity: 0; }
   25%, 80% { transform: none; opacity: 1; }
   95%, 100% { transform: translate(var(--x), var(--y)) rotate(var(--r)); opacity: 0; }
 }
 
-@keyframes creoDone {
-  0%, 28%, 80%, 100% { opacity: 0; transform: scale(1.06); }
-  36%, 72% { opacity: 1; transform: none; }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .stage * { animation: none !important; }
-  .stage .done { display: none; }
 }
 
 @layer base {

@@ -86,7 +86,6 @@ export function CreonestAnimation({
       />
       <div className="p stage-graphics">◆ ▲ ● Graphics</div>
       <div className="p stage-slides">Slides</div>
-      <div className="done" />
     </div>
   );
 }

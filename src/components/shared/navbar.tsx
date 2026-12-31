@@ -90,7 +90,7 @@ export function Navbar() {
           >
             <SearchIcon />
           </button>
-          <Link href="/wishlist" className="hidden rounded-full p-2 text-(--muted) hover:bg-(--surface-2) hover:text-(--text) sm:inline-flex" aria-label="Wishlist" title="Wishlist">
+          <Link href="/dashboard/buyer/wishlist" className="hidden rounded-full p-2 text-(--muted) hover:bg-(--surface-2) hover:text-(--text) sm:inline-flex" aria-label="Wishlist" title="Wishlist">
             <HeartIcon />
           </Link>
           <Link href="/cart" className="rounded-full p-2 text-(--muted) hover:bg-(--surface-2) hover:text-(--text)" aria-label="Shopping cart" title="Shopping cart">
@@ -166,7 +166,7 @@ export function Navbar() {
               </Link>
             ))}
             <Link href="/explore" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-3 text-sm font-medium hover:bg-(--surface-2)">Search products</Link>
-            <Link href="/wishlist" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-3 text-sm font-medium hover:bg-(--surface-2)">Wishlist</Link>
+            <Link href="/dashboard/buyer/wishlist" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-3 text-sm font-medium hover:bg-(--surface-2)">Wishlist</Link>
             {session ? (
               <>
                 <div className="my-1 border-t border-(--border)" />

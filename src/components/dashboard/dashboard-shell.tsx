@@ -92,10 +92,10 @@ export function DashboardShell({ role, title, children }: DashboardShellProps) {
 
       <aside className={`fixed inset-y-0 left-0 z-50 border-r border-border bg-(--surface) transition-[width,transform] duration-300 ${collapsed ? "w-64 md:w-20" : "w-64"} ${mobileOpen ? "translate-x-0" : "-translate-x-full"} md:translate-x-0`}>
         <div className="flex h-16 items-center gap-2 border-b border-border px-4">
-          <Link href="/" aria-label="CreoNest home" className="grid size-9 shrink-0 place-items-center rounded-lg">
+          <Link href="/" aria-label="CreoNest home" className="flex shrink-0 items-center gap-2 rounded-lg">
             <BrandIcon size={36} className="size-9 rounded-lg" />
+            {!collapsed || mobileOpen ? <b className="font-semibold">CreoNest</b> : null}
           </Link>
-          {!collapsed || mobileOpen ? <b className="font-semibold">CreoNest</b> : null}
           <button type="button" className="ml-auto rounded-lg p-2 text-(--muted) hover:bg-(--surface-2) md:hidden" aria-label="Close dashboard navigation" onClick={() => setMobileOpen(false)}>
             <X size={18} />
           </button>
