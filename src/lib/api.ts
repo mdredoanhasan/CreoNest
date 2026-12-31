@@ -1,5 +1,7 @@
 import { authClient } from "@/lib/auth-client";
 
+type ApiFetchConfig = { authenticated?: boolean };
+
 async function throwApiError(response: Response): Promise<never> {
   const result = (await response.json()) as { error?: string; message?: string };
   const message = result.error ?? result.message ?? `Request failed (${response.status}).`;
@@ -17,9 +19,9 @@ async function throwApiError(response: Response): Promise<never> {
   throw new Error(message);
 }
 
-async function getApiHeaders(options: RequestInit) {
+async function getApiHeaders(options: RequestInit, authenticated: boolean) {
   const headers = new Headers(options.headers);
-  if (!headers.has("Authorization")) {
+  if (authenticated && !headers.has("Authorization")) {
     const tokenResult = await authClient.$fetch<{ token: string }>("/token", { method: "GET" });
     if (tokenResult.error) {
       if (tokenResult.error.status !== 401) {
@@ -29,7 +31,7 @@ async function getApiHeaders(options: RequestInit) {
       headers.set("Authorization", `Bearer ${tokenResult.data.token}`);
     }
   }
-  if (!(options.body instanceof FormData) && !headers.has("Content-Type")) {
+  if (options.body != null && !(options.body instanceof FormData) && !headers.has("Content-Type")) {
     headers.set("Content-Type", "application/json");
   }
   return headers;
@@ -38,13 +40,14 @@ async function getApiHeaders(options: RequestInit) {
 export async function apiFetch<T>(
   path: string,
   options: RequestInit = {},
+  config: ApiFetchConfig = {},
 ): Promise<T> {
   const apiUrl = process.env.NEXT_PUBLIC_API_URL;
   if (!apiUrl) {
     throw new Error("NEXT_PUBLIC_API_URL is not configured.");
   }
 
-  const headers = await getApiHeaders(options);
+  const headers = await getApiHeaders(options, config.authenticated ?? true);
   const response = await fetch(new URL(path, apiUrl), {
     ...options,
     headers,
@@ -63,7 +66,7 @@ export async function apiDownload(path: string, filename: string) {
     throw new Error("NEXT_PUBLIC_API_URL is not configured.");
   }
 
-  const headers = await getApiHeaders({});
+  const headers = await getApiHeaders({}, true);
   const response = await fetch(new URL(path, apiUrl), {
     headers,
     credentials: "include",

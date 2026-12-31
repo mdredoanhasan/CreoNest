@@ -12,6 +12,7 @@ export default function CreatorProfilePage() {
   const { id } = useParams<{ id: string }>();
   const { data, error, loading } = useApiQuery<PaginatedProducts>(
     `/api/products?sellerId=${encodeURIComponent(id)}&limit=50&sort=recent`,
+    { authenticated: false },
   );
   const products = data?.products ?? [];
   const seller = products[0]?.seller;

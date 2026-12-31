@@ -21,10 +21,12 @@ export default function ProductDetailsPage() {
   const { data: session } = authClient.useSession();
   const { data, error, loading } = useApiQuery<{ product: Product }>(
     `/api/products/${encodeURIComponent(params.id)}`,
+    { authenticated: false },
   );
   const { data: reviewData, error: reviewLoadError, refresh: refreshReviews } =
     useApiQuery<{ reviews: MarketplaceReview[] }>(
       `/api/reviews?productId=${encodeURIComponent(params.id)}`,
+      { authenticated: false },
     );
   const product = data?.product;
 

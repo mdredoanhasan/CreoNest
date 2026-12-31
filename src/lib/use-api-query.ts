@@ -3,7 +3,9 @@
 import { useCallback, useEffect, useState } from "react";
 import { apiFetch } from "@/lib/api";
 
-export function useApiQuery<T>(path: string) {
+type ApiQueryOptions = { authenticated?: boolean };
+
+export function useApiQuery<T>(path: string, options: ApiQueryOptions = {}) {
   const [result, setResult] = useState<{
     path: string;
     data: T | null;
@@ -12,11 +14,12 @@ export function useApiQuery<T>(path: string) {
   const [refreshKey, setRefreshKey] = useState(0);
 
   const refresh = useCallback(() => setRefreshKey((value) => value + 1), []);
+  const authenticated = options.authenticated ?? true;
 
   useEffect(() => {
     if (!path) return;
     let active = true;
-    apiFetch<T>(path)
+    apiFetch<T>(path, {}, { authenticated })
       .then((result) => {
         if (active) setResult({ path, data: result, error: null });
       })
@@ -33,7 +36,7 @@ export function useApiQuery<T>(path: string) {
     return () => {
       active = false;
     };
-  }, [path, refreshKey]);
+  }, [path, refreshKey, authenticated]);
 
   const isCurrentResult = result?.path === path;
   return {

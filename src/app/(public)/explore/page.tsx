@@ -20,7 +20,7 @@ export default function ExplorePage() {
   const [maxPrice, setMaxPrice] = useState(searchParams.get("maxPrice") ?? "");
   const [minRating, setMinRating] = useState(searchParams.get("minRating") ?? "");
   const [fileType, setFileType] = useState(searchParams.get("fileType") ?? "");
-  const { data: categoryData, error: categoryError } = useApiQuery<ExploreCategories>("/api/categories");
+  const { data: categoryData, error: categoryError } = useApiQuery<ExploreCategories>("/api/categories", { authenticated: false });
   const requestedPage = Number(searchParams.get("page") ?? 1);
   const [page, setPage] = useState(Number.isInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1);
 
@@ -34,7 +34,7 @@ export default function ExplorePage() {
   if (fileType.trim()) params.set("fileType", fileType.trim());
   params.set("page", String(page));
   params.set("limit", String(PAGE_SIZE));
-  const { data, error, loading } = useApiQuery<PaginatedProducts>(`/api/products?${params.toString()}`);
+  const { data, error, loading } = useApiQuery<PaginatedProducts>(`/api/products?${params.toString()}`, { authenticated: false });
   const products = data?.products ?? [];
   const totalPages = data?.totalPages ?? 0;
   const currentPage = data?.page ?? 1;

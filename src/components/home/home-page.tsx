@@ -102,35 +102,41 @@ export function HomePage() {
   const categorySectionRef = useRef<HTMLElement | null>(null);
   const [categoriesVisible, setCategoriesVisible] = useState(false);
   const [trendingMarqueePaused, setTrendingMarqueePaused] = useState(false);
+  const trendingMarqueePausedRef = useRef(false);
+  const trendingPointerDownRef = useRef(false);
+  const trendingScrollerRef = useRef<HTMLDivElement | null>(null);
+  const trendingTrackRef = useRef<HTMLDivElement | null>(null);
+  const trendingAutoScrollPositionRef = useRef<number | null>(null);
   const trendingScrollTimeoutRef = useRef<number | null>(null);
   const shouldReduceMotion = useReducedMotion();
   const {
     data: catalog,
     error: catalogError,
     loading: catalogLoading,
-  } = useApiQuery<{ products: Product[] }>("/api/products?limit=12&sort=sales");
+  } = useApiQuery<{ products: Product[] }>("/api/products?limit=12&sort=sales", { authenticated: false });
   const {
     data: assetOfDayData,
     error: assetOfDayError,
     loading: assetOfDayLoading,
-  } = useApiQuery<{ asset: Product | null }>("/api/asset-of-day");
+  } = useApiQuery<{ asset: Product | null }>("/api/asset-of-day", { authenticated: false });
   const {
     data: categoryData,
     error: categoryError,
     loading: categoriesLoading,
-  } = useApiQuery<{ categories: HomeCategory[] }>("/api/categories");
+  } = useApiQuery<{ categories: HomeCategory[] }>("/api/categories", { authenticated: false });
   const {
     data: editorialData,
     error: editorialError,
     loading: editorialLoading,
   } = useApiQuery<{ reviews: HomeEditorialNote[] }>(
     "/api/reviews?source=editorial&limit=8",
+    { authenticated: false },
   );
   const {
     data: stats,
     error: statsError,
     loading: statsLoading,
-  } = useApiQuery<HomeStats>("/api/stats");
+  } = useApiQuery<HomeStats>("/api/stats", { authenticated: false });
   const products = catalog?.products ?? [];
   const asset = assetOfDayData?.asset ?? null;
   const heroProduct = asset ?? products[0];
@@ -168,14 +174,94 @@ export function HomePage() {
     [],
   );
 
-  function handleTrendingScroll() {
+  useEffect(() => {
+    const releasePointer = () => {
+      if (!trendingPointerDownRef.current) return;
+      trendingPointerDownRef.current = false;
+      if (trendingScrollTimeoutRef.current !== null)
+        window.clearTimeout(trendingScrollTimeoutRef.current);
+      trendingScrollTimeoutRef.current = window.setTimeout(() => {
+        trendingScrollTimeoutRef.current = null;
+        trendingMarqueePausedRef.current = false;
+        setTrendingMarqueePaused(false);
+      }, 800);
+    };
+
+    window.addEventListener("pointerup", releasePointer);
+    window.addEventListener("pointercancel", releasePointer);
+    return () => {
+      window.removeEventListener("pointerup", releasePointer);
+      window.removeEventListener("pointercancel", releasePointer);
+    };
+  }, []);
+
+  useEffect(() => {
+    const scroller = trendingScrollerRef.current;
+    const track = trendingTrackRef.current;
+    const firstCopy = track?.firstElementChild;
+    if (!scroller || !(firstCopy instanceof HTMLElement) || trendingMarqueePaused || shouldReduceMotion) return;
+
+    let frameId = 0;
+    let previousFrameTime = 0;
+    trendingAutoScrollPositionRef.current = scroller.scrollLeft;
+
+    const scrollMarquee = (frameTime: number) => {
+      if (trendingMarqueePausedRef.current) return;
+
+      if (previousFrameTime === 0) previousFrameTime = frameTime;
+      const elapsed = Math.min(frameTime - previousFrameTime, 1000);
+      previousFrameTime = frameTime;
+
+      const cycleWidth = firstCopy.getBoundingClientRect().width;
+      if (cycleWidth > scroller.clientWidth) {
+        const expectedPosition = trendingAutoScrollPositionRef.current;
+        if (expectedPosition !== null && Math.abs(scroller.scrollLeft - expectedPosition) >= 1) {
+          pauseTrendingMarquee();
+          scheduleTrendingMarqueeResume();
+          return;
+        }
+
+        const currentPosition = (expectedPosition ?? scroller.scrollLeft) % cycleWidth;
+        const nextPosition = currentPosition + cycleWidth * (elapsed / 100_000);
+        trendingAutoScrollPositionRef.current = nextPosition >= cycleWidth
+          ? nextPosition - cycleWidth
+          : nextPosition;
+        scroller.scrollLeft = trendingAutoScrollPositionRef.current;
+      }
+
+      frameId = window.requestAnimationFrame(scrollMarquee);
+    };
+
+    frameId = window.requestAnimationFrame(scrollMarquee);
+    return () => window.cancelAnimationFrame(frameId);
+  }, [products.length, shouldReduceMotion, trendingMarqueePaused]);
+
+  function pauseTrendingMarquee() {
+    trendingMarqueePausedRef.current = true;
     setTrendingMarqueePaused(true);
+    if (trendingScrollTimeoutRef.current !== null) {
+      window.clearTimeout(trendingScrollTimeoutRef.current);
+      trendingScrollTimeoutRef.current = null;
+    }
+  }
+
+  function scheduleTrendingMarqueeResume() {
+    if (trendingPointerDownRef.current) return;
     if (trendingScrollTimeoutRef.current !== null)
       window.clearTimeout(trendingScrollTimeoutRef.current);
     trendingScrollTimeoutRef.current = window.setTimeout(() => {
-      setTrendingMarqueePaused(false);
       trendingScrollTimeoutRef.current = null;
+      trendingMarqueePausedRef.current = false;
+      setTrendingMarqueePaused(false);
     }, 800);
+  }
+
+  function handleTrendingScroll(scroller: HTMLDivElement) {
+    const lastAutoPosition = trendingAutoScrollPositionRef.current;
+    if (lastAutoPosition !== null && Math.abs(scroller.scrollLeft - lastAutoPosition) < 1) return;
+
+    pauseTrendingMarquee();
+    scheduleTrendingMarqueeResume();
   }
 
   useEffect(() => {
@@ -471,14 +557,21 @@ export function HomePage() {
             </p>
           ) : products.length ? (
             <div
-              className="snap-x overflow-x-auto pb-5"
-              onScroll={handleTrendingScroll}
+              ref={trendingScrollerRef}
+              className={`overflow-x-auto pb-5 ${trendingMarqueePaused || shouldReduceMotion ? "snap-x" : "snap-none"}`}
+              onScroll={(event) => handleTrendingScroll(event.currentTarget)}
+              onPointerDownCapture={() => {
+                trendingPointerDownRef.current = true;
+                pauseTrendingMarquee();
+              }}
+              onWheel={() => {
+                pauseTrendingMarquee();
+                scheduleTrendingMarqueeResume();
+              }}
             >
               <div
-                className="flex w-max animate-editorial-scroll-left motion-reduce:animate-none"
-                style={{
-                  animationPlayState: trendingMarqueePaused ? "paused" : "running",
-                }}
+                ref={trendingTrackRef}
+                className="flex w-max"
               >
                 {[0, 1].map((copyIndex) => (
                   <div

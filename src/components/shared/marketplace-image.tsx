@@ -1,9 +1,11 @@
 import Image, { type ImageProps } from "next/image";
-import { isImgbbImage, isSupportedMarketplaceImage } from "@/lib/media";
+import { getMediaUrl, isImgbbImage, isSupportedMarketplaceImage } from "@/lib/media";
 
 export function MarketplaceImage({ src, alt, style, unoptimized, ...props }: ImageProps) {
-  const supported = typeof src !== "string" || isSupportedMarketplaceImage(src);
-  const safeSrc = supported ? src : "/creonest-icon.svg";
+  const resolvedSrc = typeof src === "string" ? getMediaUrl(src) : src;
+  const supported = typeof resolvedSrc !== "string" || isSupportedMarketplaceImage(resolvedSrc);
+  const safeSrc = supported ? resolvedSrc : "/creonest-icon.svg";
+  const serverStored = typeof safeSrc === "string" && safeSrc.includes("/api/files/");
 
   return (
     <Image
@@ -11,7 +13,7 @@ export function MarketplaceImage({ src, alt, style, unoptimized, ...props }: Ima
       src={safeSrc}
       alt={supported ? alt : ""}
       style={supported ? style : { ...style, objectFit: "contain" }}
-      unoptimized={unoptimized ?? (!supported || (typeof safeSrc === "string" && isImgbbImage(safeSrc)))}
+      unoptimized={unoptimized ?? (!supported || serverStored || (typeof safeSrc === "string" && isImgbbImage(safeSrc)))}
     />
   );
 }
