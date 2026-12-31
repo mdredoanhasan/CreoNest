@@ -276,7 +276,7 @@ export function HomePage() {
         <CategoryMarquee />
       </div>
 
-      <section className="mx-auto max-w-7xl px-4 py-16 md:py-24">
+      <section className="mx-auto max-w-7xl bg-(--background) px-4 py-16 md:py-24">
         <div className="mb-8 flex items-end justify-between gap-4">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[.2em] text-accent">
@@ -352,7 +352,7 @@ export function HomePage() {
         )}
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-16 md:py-24">
+      <section className="mx-auto max-w-7xl bg-(--background) px-4 py-16 md:py-24">
         <div className="mb-8 flex items-end justify-between">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[.2em] text-accent">
@@ -393,7 +393,7 @@ export function HomePage() {
         )}
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-16 md:py-24">
+      <section className="mx-auto max-w-7xl bg-(--background) px-4 py-16 md:py-24">
         <div className="mb-8">
           <p className="text-xs font-semibold uppercase tracking-[.2em] text-accent">
             Fresh from the studio
@@ -529,7 +529,7 @@ export function HomePage() {
         </div>
       </section>
 
-      <section ref={categorySectionRef} className="mx-auto max-w-7xl px-4 py-16 md:py-24">
+      <section ref={categorySectionRef} className="mx-auto max-w-7xl bg-(--background) px-4 py-16 md:py-24">
         <div className="mb-8">
           <p className="text-xs font-semibold uppercase tracking-[.2em] text-accent">
             Explore by type
@@ -598,7 +598,7 @@ export function HomePage() {
         )}
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-16 md:py-24">
+      <section className="mx-auto max-w-7xl bg-(--background) px-4 py-16 md:py-24">
         <div className="mb-9 text-center">
           <p className="text-xs font-semibold uppercase tracking-[.2em] text-accent">
             People behind the pixels
@@ -828,7 +828,7 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-16 md:py-24">
+      <section className="mx-auto max-w-7xl bg-(--background) px-4 py-16 md:py-24">
         <div className="mb-10 text-center">
           <p className="text-xs font-semibold uppercase tracking-[.2em] text-accent">
             Simple by design
