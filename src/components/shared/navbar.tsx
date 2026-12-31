@@ -68,9 +68,9 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-(--background)">
       <nav className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-3 px-4 md:px-6" aria-label="Main navigation">
-        <Link href="/" className="flex shrink-0 items-center gap-2" aria-label="Creonest home">
+        <Link href="/" className="flex shrink-0 items-center gap-2" aria-label="CreoNest home">
           <BrandIcon size={34} />
-          <span className="text-lg font-bold tracking-tight">Creonest</span>
+          <span className="text-lg font-bold tracking-tight">CreoNest</span>
         </Link>
 
         <div className="hidden items-center gap-6 md:flex">

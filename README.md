@@ -3,9 +3,9 @@
 
 PixelMart is a creative-studio-style, multi-vendor digital product marketplace for website templates, UI kits, source code, graphics, illustrations, e-books and presentation templates. Creators publish and sell their work, and customers discover, buy and securely download it.
 =======
-# Creonest
+# CreoNest
 
-Creonest is a creative-studio-style digital product marketplace for website templates, UI kits, source code, graphics, illustrations, e-books and presentation templates.
+CreoNest is a creative-studio-style digital product marketplace for website templates, UI kits, source code, graphics, illustrations, e-books and presentation templates.
 >>>>>>> 66cf756 (Add some new features)
 
 ## Links
@@ -105,7 +105,7 @@ Open http://localhost:3000.
 <<<<<<< HEAD
 The client is deployed on Vercel. Set `NEXT_PUBLIC_API_URL` in the project settings, and allow the client origin (with credentials) in the server's CORS configuration.
 =======
-1. chore: initialize Creonest Next.js project
+1. chore: initialize CreoNest Next.js project
 2. feat: add pixel playground theme and dark mode
 3. feat: configure Better Auth and MongoDB
 4. feat: create public and dashboard layouts
@@ -119,12 +119,12 @@ The client is deployed on Vercel. Set `NEXT_PUBLIC_API_URL` in the project setti
 12. feat: integrate Stripe payment result pages
 13. feat: build command palette
 14. feat: create buyer dashboard
-15. feat: add Creonest Points and purchase views
+15. feat: add CreoNest Points and purchase views
 16. feat: create seller dashboard
 17. feat: add seller product and earnings pages
 18. feat: create admin dashboard
 19. feat: add moderation and coupon controls
-20. feat: add Creonest Assistant recommendations
+20. feat: add CreoNest Assistant recommendations
 21. feat: add wishlist and comparison foundations
 22. feat: add loading, error and not-found states
 23. docs: document setup and environment variables

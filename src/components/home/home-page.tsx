@@ -559,7 +559,7 @@ export function HomePage() {
                   visible: { opacity: 1, x: 0, y: 0, rotate: 0 },
                 }}
                 transition={{
-                  duration: shouldReduceMotion ? 0 : 0.9,
+                  duration: shouldReduceMotion ? 0 : 1.8,
                   ease: [0.3, 1.3, 0.5, 1],
                 }}
               >
@@ -660,7 +660,7 @@ export function HomePage() {
               Made for your workflow
             </p>
             <h2 className="mt-2 text-3xl font-bold tracking-tight">
-              Why choose Creonest
+              Why choose CreoNest
             </h2>
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -712,7 +712,7 @@ export function HomePage() {
         <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 md:py-20 lg:min-h-190 lg:grid-cols-[.8fr_1.2fr] lg:items-center lg:gap-14 lg:py-24">
           <div className="relative z-10 max-w-xl">
             <p className="text-xs font-semibold uppercase tracking-[.22em] text-accent">
-              Creonest Studio · Editorial
+              CreoNest Studio · Editorial
             </p>
             <h2 className="mt-4 text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
               A closer look at{" "}
@@ -810,7 +810,7 @@ export function HomePage() {
 
               <ul
                 className="sr-only"
-                aria-label="Creonest Studio editorial notes"
+                aria-label="CreoNest Studio editorial notes"
               >
                 {editorialNotes.map((note) => (
                   <li key={note._id}>

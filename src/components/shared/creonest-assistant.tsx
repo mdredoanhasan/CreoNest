@@ -18,7 +18,7 @@ export function CreonestAssistant() {
   const [query, setQuery] = useState("");
   const [messages, setMessages] = useState<ChatMessage[]>([{
     role: "assistant",
-    content: "Hi! Ask me anything about Creonest, or tell me what kind of digital product you need.",
+    content: "Hi! Ask me anything about CreoNest, or tell me what kind of digital product you need.",
   }]);
   const [error, setError] = useState("");
 
@@ -50,7 +50,7 @@ export function CreonestAssistant() {
         products: result.products,
       }]);
     } catch (requestError) {
-      setError(requestError instanceof Error ? requestError.message : "Creonest Assistant couldn't reply.");
+      setError(requestError instanceof Error ? requestError.message : "CreoNest Assistant couldn't reply.");
     } finally {
       setLoading(false);
     }
@@ -60,8 +60,8 @@ export function CreonestAssistant() {
     <>
       <button
         onClick={() => setOpen(true)}
-        aria-label="Ask Creonest Assistant"
-        title="Ask Creonest Assistant"
+        aria-label="Ask CreoNest Assistant"
+        title="Ask CreoNest Assistant"
         className="brutal-button fixed bottom-5 right-5 z-40 grid size-12 place-items-center rounded-full shadow-lg"
       >
         <Bot size={20} />
@@ -71,11 +71,11 @@ export function CreonestAssistant() {
           <div className="flex shrink-0 items-center justify-between border-b border-[var(--border)] pb-3">
             <h2 className="flex items-center gap-2 text-lg font-semibold">
               <Bot className="text-[var(--accent)]" size={19} />
-              Creonest Assistant
+              CreoNest Assistant
             </h2>
             <button
               onClick={() => setOpen(false)}
-              aria-label="Close Creonest Assistant"
+              aria-label="Close CreoNest Assistant"
               className="grid size-8 place-items-center rounded-md text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]"
             >
               <X size={18} />
@@ -94,7 +94,7 @@ export function CreonestAssistant() {
                 ))}
               </div>
             ))}
-            {loading ? <p className="text-sm text-[var(--muted)]">Creonest Assistant is thinking...</p> : null}
+            {loading ? <p className="text-sm text-[var(--muted)]">CreoNest Assistant is thinking...</p> : null}
           </div>
           {error ? <p role="alert" className="mt-2 text-sm text-[var(--accent)]">{error}</p> : null}
           <form onSubmit={ask} className="mt-4 flex shrink-0 gap-2">

@@ -49,10 +49,10 @@ export function CreonestAnimation({
     .slice(0, 2);
 
   return (
-    <div className="stage" role="group" aria-label="Animated showcase of Creonest digital products">
+    <div className="stage" role="group" aria-label="Animated showcase of CreoNest digital products">
       <div className="p stage-bar">
         <BrandIcon size={26} className="stage-logo" />
-        <span className="stage-wordmark">Creonest</span>
+        <span className="stage-wordmark">CreoNest</span>
       </div>
       <div className="p stage-product">
         {product ? (

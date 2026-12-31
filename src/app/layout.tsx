@@ -13,7 +13,7 @@ const bodyFont = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Creonest | Digital Product Marketplace",
+  title: "CreoNest | Digital Product Marketplace",
   description: "Discover and sell creative digital products.",
   icons: { icon: "/creonest-icon.svg" },
 };

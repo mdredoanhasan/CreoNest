@@ -33,7 +33,7 @@ export default function ContactPage() {
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-16">
-      <h1 className="text-5xl font-black">Contact Creonest</h1>
+      <h1 className="text-5xl font-black">Contact CreoNest</h1>
       <form onSubmit={submit} className="brutal-card mt-8 grid gap-4 p-6">
         <label className="sr-only" htmlFor="contact-name">Name</label>
         <input id="contact-name" name="name" required maxLength={120} placeholder="Name" className="h-12 border-2 border-[var(--ink)] px-3" />
