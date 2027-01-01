@@ -4,23 +4,31 @@ import { useEffect, useState } from "react";
 import { Bot, Send, X } from "lucide-react";
 import { ProductCard } from "@/components/products/product-card";
 import { apiFetch } from "@/lib/api";
+import { authClient } from "@/lib/auth-client";
 import type { Product } from "@/types";
 
 type ChatMessage = {
   role: "user" | "assistant";
   content: string;
   products?: Product[];
+  isWelcome?: boolean;
 };
 
 export function CreonestAssistant() {
+  const { data: session } = authClient.useSession();
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [query, setQuery] = useState("");
   const [messages, setMessages] = useState<ChatMessage[]>([{
     role: "assistant",
     content: "Hi! Ask me anything about CreoNest, or tell me what kind of digital product you need.",
+    isWelcome: true,
   }]);
   const [error, setError] = useState("");
+  const userName = session?.user.name.trim();
+  const welcomeMessage = userName
+    ? `Hi, ${userName}! Welcome to CreoNest. Ask me anything about CreoNest, or tell me what kind of digital product you need.`
+    : "Hi! Ask me anything about CreoNest, or tell me what kind of digital product you need.";
 
   useEffect(() => {
     const openPanel = () => setOpen(true);
@@ -33,7 +41,10 @@ export function CreonestAssistant() {
     const message = query.trim();
     if (!message || loading) return;
 
-    const history = messages.slice(-10).map(({ role, content }) => ({ role, content }));
+    const history = messages.slice(-10).map(({ role, content, isWelcome }) => ({
+      role,
+      content: isWelcome ? welcomeMessage : content,
+    }));
     setMessages((current) => [...current, { role: "user", content: message }]);
     setQuery("");
     setLoading(true);
@@ -85,7 +96,7 @@ export function CreonestAssistant() {
             {messages.map((entry, index) => (
               <div key={`${entry.role}-${index}`} className={`flex flex-col gap-3 ${entry.role === "user" ? "items-end" : "items-start"}`}>
                 <p className={`max-w-[90%] whitespace-pre-wrap rounded-lg px-3 py-2 text-sm ${entry.role === "user" ? "bg-[var(--accent)] text-white" : "bg-[var(--surface-2)] text-[var(--text)]"}`}>
-                  {entry.content}
+                  {entry.isWelcome ? welcomeMessage : entry.content}
                 </p>
                 {entry.products?.map((product) => (
                   <div key={product._id} className="w-full">
